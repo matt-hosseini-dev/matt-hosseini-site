@@ -7,6 +7,7 @@ import { TechTag } from "./Icon";
 import { Photo } from "./Photo";
 import { ScrollText } from "./ScrollText";
 import { Offers } from "./Offers";
+import { Quote } from "./Quote";
 
 function Head({ id, kicker, title, intro }: { id: string; kicker: string; title: string; intro?: string }) {
   return (
@@ -189,9 +190,7 @@ export function Testimonials({ t, lang }: { t: Dictionary; lang: Locale }) {
                 </span>
               </div>
             </div>
-            <blockquote className="person__quote" lang="en">
-              <p>“{r.quote}”</p>
-            </blockquote>
+            <Quote text={r.quote} more={s.readMore} less={s.readLess} />
             <span className="person__source">{s.linkedinSource}</span>
           </li>
         ))}

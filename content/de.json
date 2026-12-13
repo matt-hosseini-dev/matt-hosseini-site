@@ -262,7 +262,7 @@
         "featured": false
       }
     ],
-    "note": "Sie suchen Verstärkung fürs Team? Ich bin offen für Senior-Positionen in Deutschland, remote oder hybrid. Sie führen eine Agentur? Wenn Ihr Team ausgelastet ist, übernehme ich Next.js-Projekte als White-Label-Partner.",
+    "note": "Sie suchen Verstärkung fürs Team? Ich bin offen für Senior-Positionen in Deutschland, remote, hybrid oder vor Ort. Sie führen eine Agentur? Wenn Ihr Team ausgelastet ist, übernehme ich Next.js-Projekte als White-Label-Partner.",
     "labels": {
       "timeline": "Zeitrahmen",
       "guarantee": "Ihre Absicherung",
@@ -306,7 +306,9 @@
     "ratingsLabel": "Kundenbewertungen",
     "starsLabel": "Bewertet mit 5 von 5",
     "clientNote": "Kundenbewertung, 5 von 5",
-    "photoSoon": "Foto folgt"
+    "photoSoon": "Foto folgt",
+    "readMore": "Weiterlesen",
+    "readLess": "Weniger anzeigen"
   },
   "about": {
     "kicker": "Über mich",
@@ -328,7 +330,7 @@
       },
       {
         "label": "Arbeitsmodell",
-        "value": "Remote oder hybrid"
+        "value": "Remote, hybrid oder vor Ort"
       },
       {
         "label": "Sprachen",
@@ -399,7 +401,7 @@
     "items": [
       {
         "q": "Wo sitzen Sie, und wie arbeiten Sie mit Teams?",
-        "a": "Ich lebe in Deutschland und arbeite remote oder hybrid. Seit 2021 arbeite ich mit Teams in den USA und in Australien, klare schriftliche Updates und asynchrone Zusammenarbeit gehören für mich dazu. Ich arbeite auf Englisch und lerne Deutsch, Nachrichten auf Deutsch sind trotzdem willkommen."
+        "a": "Ich lebe in Deutschland und arbeite remote, hybrid oder vor Ort. Seit 2021 arbeite ich mit Teams in den USA und in Australien, klare schriftliche Updates und asynchrone Zusammenarbeit gehören für mich dazu. Ich arbeite auf Englisch und lerne Deutsch, Nachrichten auf Deutsch sind trotzdem willkommen."
       },
       {
         "q": "Gibt es Ihren Lebenslauf auf Deutsch?",
@@ -434,7 +436,9 @@
       "type": "Worum geht es?",
       "typeOptions": [
         "Ein Jobangebot",
-        "Eine Website oder Web-App",
+        "Blueprint Session",
+        "Launch Sprint",
+        "Product Build",
         "Ein kostenloser Website-Check",
         "Etwas anderes"
       ],
@@ -452,7 +456,7 @@
     "resumeNote": "In der Sprache dieser Seite. Kein Tracking, keine Anmeldung.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "location": "In Deutschland. Remote oder hybrid.",
+    "location": "In Deutschland. Remote, hybrid oder vor Ort.",
     "emailCta": "E-Mail schreiben"
   },
   "footer": {

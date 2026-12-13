@@ -41,9 +41,9 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-offer], a[data-intent]");
       if (!a) return;
-      // options: 0 job, 1 website or web app, 2 free website check, 3 something else
-      if (a.dataset.intent === "audit") setType(f.typeOptions[2] ?? f.typeOptions[0]);
-      else if (a.dataset.offer) setType(f.typeOptions[1] ?? f.typeOptions[0]);
+      // options: job, the three offers by name, free website check, something else
+      if (a.dataset.intent === "audit") setType(f.typeOptions[4] ?? f.typeOptions[0]);
+      else if (a.dataset.offer) setType(f.typeOptions.find((o) => o === a.dataset.offer) ?? f.typeOptions[0]);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -89,7 +89,7 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
           </h2>
           <p className="contact__text">{c.text}</p>
           <div className="contact__links">
-            <a className="btn btn--sign btn--social contact__mail" href={`mailto:${c.email}`}>
+            <a className="btn btn--line btn--social contact__mail" href={`mailto:${c.email}`}>
               <MailIcon />
               <span>{c.emailCta}</span>
             </a>
@@ -105,7 +105,7 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
           <div className="contact__resume">
             <p>{c.resumeNote}</p>
             <div className="contact__links" style={{ marginTop: 0 }}>
-              <a className="btn btn--sign" href={asset(resumeFiles[lang])} download hrefLang={lang} type="application/pdf">
+              <a className="btn btn--line" href={asset(resumeFiles[lang])} download hrefLang={lang} type="application/pdf">
                 <span>{c.resumeCta}</span>
               </a>
             </div>

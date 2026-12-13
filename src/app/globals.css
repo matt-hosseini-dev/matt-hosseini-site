@@ -2525,3 +2525,23 @@ p {
   white-space: nowrap;
   flex: none;
 }
+
+/* long recommendation quotes: three lines, then "Read more" */
+.person__quote[data-open="false"] p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.person__more {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sign);
+  font: 600 0.95rem var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
