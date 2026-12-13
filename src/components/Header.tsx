@@ -7,6 +7,7 @@ import { asset, basePath, resumeFiles } from "@/lib/paths";
 export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const close = (returnFocus: boolean) => {
     setOpen(false);
@@ -17,8 +18,16 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
     if (open && next && !e.currentTarget.contains(next) && next !== toggle.current) setOpen(false);
   };
 
+  // Scrolling down tucks the header away; any scroll up brings it back.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 120);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,12 +55,12 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
   ];
 
   return (
-    <header className="header" data-scrolled={scrolled}>
+    <header className="header" data-scrolled={scrolled} data-hidden={hidden && !open} onFocusCapture={() => setHidden(false)}>
       <a className="header__brand" href={`${basePath}/${lang}/`}>
         Matt Hosseini
       </a>
-      <a className="btn btn--sign header__cv" href={asset(resumeFiles[lang])} download aria-label={t.nav.resume}>
-        {t.nav.resumeShort}
+      <a className="btn btn--sign header__cv" href={asset(resumeFiles[lang])} download hrefLang={lang} aria-label={t.nav.resume}>
+        <span>{t.nav.resumeShort}</span>
       </a>
       <button
         ref={toggle}
@@ -64,8 +73,8 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
       </button>
       <nav id="site-nav" className="header__nav" data-open={open} aria-label={t.nav.label} onBlur={onNavBlur}>
         {links.map(([href, label]) => (
-          <a key={href} href={href} onClick={() => setOpen(false)}>
-            {label}
+          <a key={href} className="nav-link" href={href} onClick={() => setOpen(false)}>
+            <span>{label}</span>
           </a>
         ))}
         <span className="lang" role="group" aria-label={t.nav.langSwitch}>
@@ -76,8 +85,8 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
             DE
           </a>
         </span>
-        <a className="btn btn--sign" href={asset(resumeFiles[lang])} download>
-          {t.nav.resume}
+        <a className="btn btn--sign" href={asset(resumeFiles[lang])} download hrefLang={lang}>
+          <span>{t.nav.resume}</span>
         </a>
       </nav>
     </header>

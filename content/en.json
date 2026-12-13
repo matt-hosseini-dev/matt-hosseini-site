@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Matt Hosseini | Senior Full-Stack Engineer, websites and web products",
-    "description": "Senior full-stack engineer in Yerevan. I build websites and web products that hold up in production, with the same security, testing and CI I use on a platform for 10M+ users. English and German.",
+    "description": "Senior full-stack engineer in Germany. I build websites and web products that hold up in production, with the same security, testing and CI I use on a platform for 10M+ users. English and German.",
     "ogTitle": "You're looking at the proof. Matt Hosseini, Senior Full-Stack Engineer"
   },
   "nav": {
@@ -19,9 +19,8 @@
     "resumeShort": "CV"
   },
   "hero": {
-    "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Yerevan, working remote.",
+    "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Germany.",
     "headline": "Websites and web apps, built like a 10M-user platform.",
-    "sub": "I work on a web platform used by 10M+ people, and I build websites and web apps for businesses. I do the whole build myself, from the first design to a secure launch.",
     "primaryCta": "Start a project",
     "secondaryCta": "See the work",
     "availability": "Open to senior remote roles and a small number of freelance builds",
@@ -32,19 +31,19 @@
     "items": [
       {
         "value": "10M+",
-        "label": "people use the platform I work on today"
+        "label": "users on the platform I work on"
       },
       {
         "value": "110+",
-        "label": "countries served by that platform"
+        "label": "countries served"
       },
       {
         "value": "50%",
-        "label": "fewer duplicate API requests after a data-loading fix"
+        "label": "fewer API calls"
       },
       {
         "value": "7+",
-        "label": "years shipping production web software"
+        "label": "years in production"
       }
     ]
   },
@@ -52,10 +51,8 @@
     "kicker": "The short version",
     "lines": [
       "Most websites look fine on launch day.",
-      "A year later they're slow, have security gaps, or nobody wants to touch the code.",
-      "I build the whole thing myself: design, frontend, backend and deployment.",
-      "I use the same tests, security checks and CI as on a platform with 10M+ users.",
-      "So the site still works long after launch day."
+      "A year later they're slow, have security gaps, and nobody wants to touch the code.",
+      "I build them to stay fast and secure for years."
     ]
   },
   "work": {
@@ -81,7 +78,7 @@
           "Redis",
           "React Query",
           "Playwright",
-          "GKE"
+          "Google Cloud"
         ],
         "metric": {
           "value": "-40%",
@@ -99,11 +96,9 @@
         "did": "Moved organisations and sign-in to Clerk, which removed about 90% of the custom auth code. Built the Next.js App Router frontend: 28 route modules, 250+ components, and a typed client for 135 REST endpoints with retries. Added a CI quality gate.",
         "result": "Request failures down 30%. Production bugs down 30%. Far less auth code to maintain.",
         "stack": [
-          "Next.js App Router",
+          "Next.js",
           "TypeScript",
-          "Clerk",
-          "REST",
-          "CI"
+          "Clerk"
         ],
         "metric": {
           "value": "135",
@@ -122,10 +117,8 @@
         "result": "Initial load 20% faster. UI delivery speed up 25%. CI costs down 20%.",
         "stack": [
           "React",
-          "Micro-frontends",
           "Backbone.js",
           "Pusher",
-          "Stream Chat",
           "Storybook"
         ],
         "metric": {
@@ -196,8 +189,8 @@
           "NestJS",
           "PostgreSQL",
           "TypeORM",
-          "Next.js PWA",
-          "React Admin",
+          "Next.js",
+          "PWA",
           "JWT"
         ],
         "metric": {
@@ -210,7 +203,9 @@
       "problem": "The problem",
       "did": "What I did",
       "result": "What changed",
-      "stack": "Tools used"
+      "stack": "Tools used",
+      "more": "Show details",
+      "less": "Hide details"
     }
   },
   "services": {
@@ -230,7 +225,8 @@
         ],
         "timeline": "About 1 week",
         "guarantee": "The session fee is credited toward your build if we work together.",
-        "cta": "Book a Blueprint Session"
+        "cta": "Book a Blueprint Session",
+        "featured": false
       },
       {
         "name": "Launch Sprint",
@@ -245,7 +241,8 @@
         ],
         "timeline": "3 to 4 weeks",
         "guarantee": "You approve each milestone before paying for the next. If it does not match the written scope, I fix it at no charge.",
-        "cta": "Start a Launch Sprint"
+        "cta": "Start a Launch Sprint",
+        "featured": true
       },
       {
         "name": "Product Build",
@@ -260,13 +257,15 @@
         ],
         "timeline": "Milestone-based, planned in your Blueprint",
         "guarantee": "You own the code, domain and accounts from day one.",
-        "cta": "Plan a Product Build"
+        "cta": "Plan a Product Build",
+        "featured": false
       }
     ],
-    "note": "Hiring for a team? I'm open to senior remote roles and relocation to Germany. Running an agency? I take Next.js projects white-label when your team is full.",
+    "note": "Hiring for a team? I'm open to senior roles in Germany, remote or hybrid. Running an agency? I take Next.js projects white-label when your team is full.",
     "labels": {
       "timeline": "Timeline",
-      "guarantee": "Your safeguard"
+      "guarantee": "Your safeguard",
+      "recommended": "Recommended"
     }
   },
   "process": {
@@ -305,15 +304,15 @@
     "linkedinSource": "Recommendation on LinkedIn",
     "ratingsLabel": "Client ratings",
     "starsLabel": "Rated 5 out of 5",
-    "clientNote": "Client rating, 5 out of 5"
+    "clientNote": "Client rating, 5 out of 5",
+    "photoSoon": "Photo coming soon"
   },
   "about": {
     "kicker": "About",
-    "title": "Remote since 2021, working at scale",
+    "title": "Shipping web software since 2019",
     "paragraphs": [
-      "I'm Matt, a senior full-stack engineer in Yerevan, Armenia. Since 2021 I have shipped remotely for teams in the US and Australia, and today I work on a Next.js platform used by more than 10 million people.",
+      "I'm Matt, a senior full-stack engineer based in Germany. I started in 2019 building React Native and web apps, have worked remotely for teams in the US and Australia since 2021, and today I work on a Next.js platform used by more than 10 million people.",
       "I lean frontend, but I build the whole thing: the interface, the API, the database, the CI pipeline and the deploy. Small clients get the same tests, security headers and readable code that I write for a large platform.",
-      "Yerevan is 2 to 3 hours ahead of Berlin, depending on daylight saving time, so a 9:00 stand-up in Berlin is late morning or noon for me. I'm open to relocating to Munich for the right team.",
       "The trail running down the side of this page is a nod to where I go when I step away from the keyboard: outdoors, in the mountains.",
       "Not the right fit if you need a theme tweak by tomorrow or the cheapest quote. A good fit if you want something built properly that keeps working."
     ],
@@ -324,19 +323,19 @@
       },
       {
         "label": "Based in",
-        "value": "Yerevan, Armenia (UTC+4)"
+        "value": "Germany"
       },
       {
         "label": "Work setup",
-        "value": "Remote or hybrid, relocation to Munich possible"
+        "value": "Remote or hybrid"
       },
       {
         "label": "Languages",
-        "value": "English, German resume available"
+        "value": "English, German resume"
       },
       {
         "label": "Education",
-        "value": "B.Sc. Computer Engineering, Razi University"
+        "value": "B.Sc. Computer Engineering"
       }
     ],
     "photoAlt": "Portrait of Matt Hosseini"
@@ -349,7 +348,7 @@
         "name": "Frontend",
         "items": [
           "React",
-          "Next.js (App Router, SSR, SSG)",
+          "Next.js",
           "TypeScript",
           "Nuxt",
           "Tailwind CSS",
@@ -366,16 +365,15 @@
           "Go",
           "PostgreSQL",
           "Redis",
-          "REST APIs",
           "WebSockets"
         ]
       },
       {
-        "name": "Security and quality",
+        "name": "Security and testing",
         "items": [
-          "Passkeys and TOTP on Ory Kratos",
-          "CSP and HSTS headers",
-          "Rate limiting",
+          "Passkeys",
+          "TOTP",
+          "Ory Kratos",
           "Playwright",
           "Vitest",
           "Cypress"
@@ -385,12 +383,11 @@
         "name": "Delivery",
         "items": [
           "Docker",
-          "Kubernetes (GKE)",
+          "Kubernetes",
           "Helm",
           "AWS",
           "GitLab CI",
-          "GitHub Actions",
-          "AI coding agents with tests and review"
+          "GitHub Actions"
         ]
       }
     ]
@@ -400,12 +397,12 @@
     "title": "Before you ask",
     "items": [
       {
-        "q": "You're in Armenia. How does that work for a team in Germany?",
-        "a": "Yerevan is 2 to 3 hours ahead of Berlin, depending on daylight saving time, so we share most of the European working day. I have worked remotely for US and Australian teams since 2021. I'm also open to relocating to Munich."
+        "q": "Where are you based, and how do you work with teams?",
+        "a": "I'm based in Germany and work remote or hybrid. Since 2021 I have worked with teams in the US and Australia, so clear written updates and async work are part of how I work."
       },
       {
         "q": "Can I get your resume in German?",
-        "a": "Yes. The Resume button gives you the PDF for the language you are reading in, and both English and German versions are available in the contact section."
+        "a": "Yes. The resume button gives you the PDF in the language of the page: German on the German page, English on the English page."
       },
       {
         "q": "What does a website cost?",
@@ -428,7 +425,7 @@
   "contact": {
     "kicker": "Contact",
     "title": "Let's talk",
-    "text": "Tell me what you're building or who you're hiring for. I reply personally within 1 working day, from Yerevan (UTC+4).",
+    "text": "Tell me what you're building or who you're hiring for. I reply personally within 1 working day.",
     "email": "matt.hosseini.dev@gmail.com",
     "form": {
       "name": "Your name",
@@ -452,28 +449,39 @@
       "successMail": "Your mail app should open with the message filled in. If it doesn't, email me at matt.hosseini.dev@gmail.com."
     },
     "resumeCta": "Download resume (PDF)",
-    "resumeNote": "English and German versions. No tracking, no sign-up.",
+    "resumeNote": "In the language of this page. No tracking, no sign-up.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "location": "Yerevan, Armenia. Working remote, open to Munich.",
-    "resumeOther": "German version (PDF)"
+    "location": "Based in Germany. Remote or hybrid."
   },
   "footer": {
-    "line": "Built with Next.js and GSAP. The source code is public, so you can read it before you hire me.",
-    "rights": "All rights reserved.",
-    "backToTop": "Back to top",
-    "source": "Source on GitHub"
+    "rights": "All rights reserved."
   },
-  "build": {
-    "caption": "This page was built the same way: static Next.js, two languages, animation that respects reduced motion, deployed by CI.",
+  "story": {
+    "url": "your-business.com",
     "headline": "Your product. Live.",
     "button": "Get started",
-    "log": [
-      "$ pnpm build",
-      "✓ Compiled",
-      "✓ Generated pages: en, de",
-      "✓ Exported static site",
-      "→ Deployed by GitHub Actions"
-    ]
+    "loading": "Loading",
+    "stages": [
+      {
+        "chip": "Launch day",
+        "score": "98",
+        "scoreLabel": "Speed",
+        "note": "Secure connection"
+      },
+      {
+        "chip": "One year later",
+        "score": "41",
+        "scoreLabel": "Speed",
+        "note": "3 vulnerable packages"
+      },
+      {
+        "chip": "Built to last",
+        "score": "98",
+        "scoreLabel": "Speed",
+        "note": "All tests passing"
+      }
+    ],
+    "caption": "The same website at launch, a year later, and built to last."
   }
 }

@@ -3,6 +3,8 @@ import { asset } from "@/lib/paths";
 import { rich } from "@/lib/text";
 import { clientRatings, recommendations } from "@content/testimonials";
 import { Sign } from "./Sign";
+import { TechTag } from "./Icon";
+import { Photo } from "./Photo";
 
 function Head({ id, kicker, title, intro }: { id: string; kicker: string; title: string; intro?: string }) {
   return (
@@ -16,22 +18,6 @@ function Head({ id, kicker, title, intro }: { id: string; kicker: string; title:
   );
 }
 
-export function Proof({ t }: { t: Dictionary }) {
-  return (
-    <section className="proof" aria-label={t.proof.label}>
-      <p className="proof__label">{t.proof.label}</p>
-      <ul className="proof__list">
-        {t.proof.items.map((it) => (
-          <li key={it.label}>
-            <span className="proof__value">{it.value}</span>
-            <span className="proof__what">{it.label}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export function Services({ t }: { t: Dictionary }) {
   const s = t.services;
   return (
@@ -39,7 +25,8 @@ export function Services({ t }: { t: Dictionary }) {
       <Head id="services-title" kicker={s.kicker} title={s.title} intro={s.intro} />
       <div className="offers">
         {s.offers.map((o) => (
-          <article key={o.name} className="offer">
+          <article key={o.name} className="offer" data-featured={o.featured || undefined}>
+            <p className="offer__badge">{o.featured ? <span>{s.labels.recommended}</span> : null}</p>
             <h3 className="offer__name">{o.name}</h3>
             <p className="offer__for">{o.for}</p>
             <p className="offer__promise">{o.promise}</p>
@@ -54,8 +41,8 @@ export function Services({ t }: { t: Dictionary }) {
               <dt>{s.labels.guarantee}</dt>
               <dd>{o.guarantee}</dd>
             </dl>
-            <a className="btn btn--line" href={`#contact`} data-offer={o.name}>
-              {o.cta}
+            <a className={o.featured ? "btn btn--sign" : "btn btn--line"} href="#contact" data-offer={o.name}>
+              <span>{o.cta}</span>
             </a>
           </article>
         ))}
@@ -82,18 +69,60 @@ export function Process({ t }: { t: Dictionary }) {
   );
 }
 
+/** A browser window under a magnifying glass, with the three things the check looks at. */
+function CheckArt() {
+  return (
+    <svg className="lead__art" viewBox="0 0 360 250" aria-hidden="true" focusable="false">
+      <g className="lead__window">
+        <rect x="10" y="20" width="270" height="190" rx="10" fill="var(--paper)" stroke="var(--ink)" strokeWidth="3" />
+        <path d="M10 48h270" stroke="var(--ink)" strokeWidth="3" />
+        <circle cx="28" cy="34" r="4" fill="var(--ink)" />
+        <circle cx="42" cy="34" r="4" fill="var(--ink)" />
+        <circle cx="56" cy="34" r="4" fill="var(--ink)" />
+        <rect x="30" y="66" width="120" height="14" rx="7" fill="var(--ink)" />
+        <rect x="30" y="90" width="150" height="8" rx="4" fill="var(--ink)" opacity=".35" />
+        <rect x="30" y="106" width="110" height="8" rx="4" fill="var(--ink)" opacity=".35" />
+        <rect x="30" y="128" width="70" height="22" rx="11" fill="var(--ink)" />
+        <rect x="190" y="66" width="70" height="84" rx="6" fill="var(--ice)" stroke="var(--ink)" strokeWidth="2" />
+        <g className="lead__rows" fontFamily="var(--font-body)" fontSize="13" fontWeight="700" fill="var(--ink)">
+          <g transform="translate(30 166)">
+            <path className="lead__tick" d="M0 6l5 5 9-10" fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="22" y="2" width="58" height="8" rx="4" opacity=".55" />
+          </g>
+          <g transform="translate(110 166)">
+            <path className="lead__tick" d="M0 6l5 5 9-10" fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="22" y="2" width="44" height="8" rx="4" opacity=".55" />
+          </g>
+          <g transform="translate(184 166)">
+            <path className="lead__cross" d="M1 1l11 11M12 1L1 12" fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" />
+            <rect x="22" y="2" width="52" height="8" rx="4" opacity=".55" />
+          </g>
+        </g>
+      </g>
+      <g className="lead__glass">
+        <circle cx="262" cy="150" r="52" fill="color-mix(in srgb, var(--paper) 55%, transparent)" stroke="var(--ink)" strokeWidth="7" />
+        <path d="M300 190l42 42" stroke="var(--ink)" strokeWidth="14" strokeLinecap="round" />
+        <path d="M236 128a34 34 0 0 1 22-12" stroke="var(--paper)" strokeWidth="5" strokeLinecap="round" fill="none" />
+      </g>
+    </svg>
+  );
+}
+
 export function LeadMagnet({ t }: { t: Dictionary }) {
   const l = t.leadMagnet;
   return (
     <section className="lead" aria-labelledby="lead-title">
-      <div>
+      <div className="lead__head">
         <Sign>{l.kicker}</Sign>
-        <h2 id="lead-title">{rich(l.title)}</h2>
       </div>
-      <div>
+      <div className="lead__main">
+        <h2 id="lead-title">{rich(l.title)}</h2>
+        <CheckArt />
+      </div>
+      <div className="lead__side">
         <p>{l.text}</p>
-        <a className="btn btn--sign" href="#contact" data-intent="audit">
-          {l.cta}
+        <a className="btn btn--ink" href="#contact" data-intent="audit">
+          <span>{l.cta}</span>
         </a>
         <p className="lead__fine">{l.fineprint}</p>
       </div>
@@ -105,13 +134,33 @@ function Stars({ label }: { label: string }) {
   return (
     <span className="stars" role="img" aria-label={label}>
       {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 14.9l-5.3 2.9 1.1-5.9L1.4 7.8l6-.8z"
-          />
+        <svg key={i} width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill="currentColor" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 14.9l-5.3 2.9 1.1-5.9L1.4 7.8l6-.8z" />
         </svg>
       ))}
+    </span>
+  );
+}
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+/** Round avatar: the person's photo once it is added, their initials until then. */
+function Avatar({ name, src, soon }: { name: string; src?: string; soon: string }) {
+  return (
+    <span className="avatar">
+      {src ? (
+        <img src={asset(src)} alt="" width={64} height={64} loading="lazy" />
+      ) : (
+        <span className="avatar__initials" title={soon}>
+          {initials(name)}
+        </span>
+      )}
     </span>
   );
 }
@@ -121,36 +170,40 @@ export function Testimonials({ t, lang }: { t: Dictionary; lang: Locale }) {
   return (
     <section id="testimonials" className="section section--ink on-ink" aria-labelledby="testimonials-title">
       <Head id="testimonials-title" kicker={s.kicker} title={s.title} intro={s.intro} />
-      <ul className="ratings" aria-label={s.ratingsLabel}>
+      <ul className="people" role="list">
         {clientRatings.map((c) => (
-          <li key={c.name} className="rating">
-            <Stars label={s.starsLabel} />
-            <div className="rating__who">
-              <b>{c.name}</b>
-              <span>
-                {c.company}. {c.project[lang]}
-              </span>
-              {c.quote ? <p style={{ marginTop: ".5rem" }}>“{c.quote[lang]}”</p> : null}
+          <li key={c.name} className="person person--client">
+            <div className="person__head">
+              <Avatar name={c.name} src={c.avatar} soon={s.photoSoon} />
+              <div className="person__who">
+                <b>{c.name}</b>
+                <span>{c.company}</span>
+              </div>
             </div>
+            <Stars label={s.starsLabel} />
+            <p className="person__project">{c.project[lang]}</p>
+            {c.quote ? <p className="person__quote">“{c.quote[lang]}”</p> : null}
+            <span className="person__source">{s.clientNote}</span>
+          </li>
+        ))}
+        {recommendations.map((r) => (
+          <li key={r.name} className="person">
+            <div className="person__head">
+              <Avatar name={r.name} src={r.avatar} soon={s.photoSoon} />
+              <div className="person__who">
+                <b>{r.name}</b>
+                <span>
+                  {r.title}, {r.company}
+                </span>
+              </div>
+            </div>
+            <blockquote className="person__quote" lang="en">
+              <p>“{r.quote}”</p>
+            </blockquote>
+            <span className="person__source">{s.linkedinSource}</span>
           </li>
         ))}
       </ul>
-      <div className="quotes">
-        {recommendations.map((r) => (
-          <figure key={r.name} className="quote">
-            <blockquote lang="en">
-              <p>“{r.quote}”</p>
-            </blockquote>
-            <figcaption>
-              <b>{r.name}</b>
-              <span>
-                {r.title}, {r.company}
-              </span>
-              <span className="quote__source">{s.linkedinSource}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
     </section>
   );
 }
@@ -165,46 +218,27 @@ export function About({ t }: { t: Dictionary }) {
           {a.paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          <dl className="facts">
-            {a.facts.map((f) => (
-              <div key={f.label} style={{ display: "contents" }}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-        <div className="about__frame">
-          <img className="about__photo" src={asset("/img/matt.jpg")} alt={a.photoAlt} width={720} height={900} loading="lazy" />
-        </div>
+        <Photo src={asset("/img/matt.jpg")} alt={a.photoAlt} />
       </div>
+      <dl className="facts">
+        {a.facts.map((f) => (
+          <div key={f.label} className="fact">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="skills" aria-label={t.skills.title}>
         {t.skills.groups.map((g) => (
           <div key={g.name}>
             <h3>{g.name}</h3>
             <ul>
               {g.items.map((i) => (
-                <li key={i}>{i}</li>
+                <TechTag key={i} name={i} />
               ))}
             </ul>
           </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function Faq({ t }: { t: Dictionary }) {
-  const f = t.faq;
-  return (
-    <section className="section" aria-labelledby="faq-title" style={{ paddingTop: 0 }}>
-      <Head id="faq-title" kicker={f.kicker} title={f.title} />
-      <div className="faq">
-        {f.items.map((i) => (
-          <details key={i.q}>
-            <summary>{i.q}</summary>
-            <p>{i.a}</p>
-          </details>
         ))}
       </div>
     </section>
@@ -215,15 +249,8 @@ export function Footer({ t }: { t: Dictionary }) {
   return (
     <footer className="footer">
       <p>
-        {t.footer.line}{" "}
-        <a href="https://github.com/matt-hosseini-dev/matt-hosseini-site" rel="noopener" target="_blank">
-          {t.footer.source}
-        </a>
-      </p>
-      <p>
         © {new Date().getFullYear()} Matt Hosseini. {t.footer.rights}
       </p>
-      <a href="#top">{t.footer.backToTop}</a>
     </footer>
   );
 }

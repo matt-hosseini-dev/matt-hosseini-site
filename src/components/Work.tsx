@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
 import { Sign } from "./Sign";
+import { TechTag } from "./Icon";
 
 export function Work({ t }: { t: Dictionary }) {
   const [open, setOpen] = useState<string | null>(t.work.cases[0]?.slug ?? null);
@@ -20,11 +21,11 @@ export function Work({ t }: { t: Dictionary }) {
         <p className="section__intro">{t.work.intro}</p>
       </div>
       <ul className="cases" role="list" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-        {t.work.cases.map((c) => {
+        {t.work.cases.map((c, ci) => {
           const isOpen = !hydrated || open === c.slug;
           const panelId = `case-${c.slug}`;
           return (
-            <li key={c.slug} className="case" data-open={isOpen}>
+            <li key={c.slug} className="case" data-open={isOpen} style={{ "--i": ci } as React.CSSProperties}>
               <h3 style={{ margin: 0, font: "inherit" }}>
                 <button
                   className="case__toggle"
@@ -38,9 +39,10 @@ export function Work({ t }: { t: Dictionary }) {
                     <br />
                     {c.period}
                   </span>
-                  <span className="case__plus" aria-hidden="true">
-                    +
+                  <span className="case__more" aria-hidden="true">
+                    {isOpen ? labels.less : labels.more}
                   </span>
+                  <span className="case__plus" aria-hidden="true" />
                 </button>
               </h3>
               <div id={panelId} className="case__panel" role="region" aria-label={c.client} inert={!isOpen}>
@@ -71,7 +73,7 @@ export function Work({ t }: { t: Dictionary }) {
                     )}
                     <ul className="case__stack" aria-label={labels.stack}>
                       {c.stack.map((s) => (
-                        <li key={s}>{s}</li>
+                        <TechTag key={s} name={s} />
                       ))}
                     </ul>
                   </div>

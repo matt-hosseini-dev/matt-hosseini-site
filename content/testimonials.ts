@@ -4,6 +4,9 @@
  * `recommendations` are real, public LinkedIn recommendations, quoted word for word (excerpts; […] marks a cut)
  * (source: LinkedIn data export, Recommendations_Received.csv). Do not edit the quotes.
  *
+ * `avatar` is an optional photo path under /public (for example "/img/people/amir-gorji.jpg").
+ * Until it is set, the card shows the person's initials in a round placeholder.
+ *
  * `clientRatings` are 5-star client ratings Matt reported. Their quote stays null
  * until the client sends or approves the exact wording. Never write a quote for them.
  */
@@ -13,6 +16,7 @@ export type Recommendation = {
   company: string;
   relation: string;
   quote: string;
+  avatar?: string;
 };
 
 export const recommendations: Recommendation[] = [
@@ -48,6 +52,7 @@ export type ClientRating = {
   project: { en: string; de: string };
   rating: 5;
   quote: { en: string; de: string } | null;
+  avatar?: string;
 };
 
 export const clientRatings: ClientRating[] = [

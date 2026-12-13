@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Matt Hosseini | Senior Full-Stack Engineer für Websites und Webprodukte",
-    "description": "Senior Full-Stack Engineer aus Jerewan. Ich baue Websites und Webprodukte, die im Produktivbetrieb zuverlässig laufen, mit derselben Sicherheit, denselben Tests und derselben CI wie auf einer Plattform mit über 10 Mio. Nutzern. Auf Deutsch und Englisch.",
+    "description": "Senior Full-Stack Engineer in Deutschland. Ich baue Websites und Webprodukte, die im Produktivbetrieb zuverlässig laufen, mit derselben Sicherheit, denselben Tests und derselben CI wie auf einer Plattform mit über 10 Mio. Nutzern. Auf Deutsch und Englisch.",
     "ogTitle": "Sie sehen gerade den Beweis. Matt Hosseini, Senior Full-Stack Engineer"
   },
   "nav": {
@@ -19,9 +19,8 @@
     "resumeShort": "CV"
   },
   "hero": {
-    "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Jerewan, remote.",
+    "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Deutschland.",
     "headline": "Websites und Web-Apps, gebaut wie eine Plattform mit 10 Mio. Nutzern.",
-    "sub": "Ich arbeite an einer Webplattform mit über 10 Mio. Nutzern und baue Websites und Web-Apps für Unternehmen. Vom ersten Entwurf bis zum sicheren Launch mache ich alles selbst.",
     "primaryCta": "Projekt anfragen",
     "secondaryCta": "Projekte ansehen",
     "availability": "Offen für Senior-Positionen (remote) und für wenige ausgewählte Freelance-Projekte",
@@ -32,19 +31,19 @@
     "items": [
       {
         "value": "10M+",
-        "label": "Menschen nutzen die Plattform, an der ich heute arbeite"
+        "label": "Nutzer der Plattform, an der ich arbeite"
       },
       {
         "value": "110+",
-        "label": "Länder, in denen diese Plattform genutzt wird"
+        "label": "Länder erreicht"
       },
       {
         "value": "50 %",
-        "label": "weniger doppelte API-Anfragen nach einem Fix beim Datenladen"
+        "label": "weniger API-Aufrufe"
       },
       {
         "value": "7+",
-        "label": "Jahre Erfahrung mit Webanwendungen im Produktivbetrieb"
+        "label": "Jahre im Produktivbetrieb"
       }
     ]
   },
@@ -52,10 +51,8 @@
     "kicker": "Kurz gesagt",
     "lines": [
       "Am Launch-Tag sehen die meisten Websites gut aus.",
-      "Ein Jahr später sind sie langsam, haben Sicherheitslücken oder niemand will den Code mehr anfassen.",
-      "Ich baue alles selbst: Design, Frontend, Backend und Deployment.",
-      "Dabei nutze ich dieselben Tests, Sicherheitsprüfungen und dieselbe CI wie auf einer Plattform mit über 10 Mio. Nutzern.",
-      "Deshalb läuft die Seite auch lange nach dem Launch noch."
+      "Ein Jahr später sind sie langsam, haben Sicherheitslücken, und niemand will den Code mehr anfassen.",
+      "Ich baue sie so, dass sie jahrelang schnell und sicher bleiben."
     ]
   },
   "work": {
@@ -81,7 +78,7 @@
           "Redis",
           "React Query",
           "Playwright",
-          "GKE"
+          "Google Cloud"
         ],
         "metric": {
           "value": "-40 %",
@@ -99,11 +96,9 @@
         "did": "Organisationen und Login auf Clerk umgestellt und damit rund 90 % des eigenen Auth-Codes entfernt. Das Frontend mit dem Next.js App Router gebaut: 28 Routenmodule, über 250 Komponenten und ein typisierter Client für 135 REST-Endpunkte mit automatischen Wiederholversuchen. Dazu ein Qualitäts-Gate in der CI.",
         "result": "30 % weniger fehlgeschlagene Anfragen. 30 % weniger Bugs im Produktivbetrieb. Deutlich weniger Auth-Code, der gepflegt werden muss.",
         "stack": [
-          "Next.js App Router",
+          "Next.js",
           "TypeScript",
-          "Clerk",
-          "REST",
-          "CI"
+          "Clerk"
         ],
         "metric": {
           "value": "135",
@@ -122,10 +117,8 @@
         "result": "Erster Seitenaufbau 20 % schneller. UI-Features 25 % schneller ausgeliefert. CI-Kosten 20 % niedriger.",
         "stack": [
           "React",
-          "Micro-frontends",
           "Backbone.js",
           "Pusher",
-          "Stream Chat",
           "Storybook"
         ],
         "metric": {
@@ -196,8 +189,8 @@
           "NestJS",
           "PostgreSQL",
           "TypeORM",
-          "Next.js PWA",
-          "React Admin",
+          "Next.js",
+          "PWA",
           "JWT"
         ],
         "metric": {
@@ -210,7 +203,9 @@
       "problem": "Das Problem",
       "did": "Was ich gemacht habe",
       "result": "Was sich geändert hat",
-      "stack": "Eingesetzte Werkzeuge"
+      "stack": "Eingesetzte Werkzeuge",
+      "more": "Details anzeigen",
+      "less": "Details ausblenden"
     }
   },
   "services": {
@@ -230,7 +225,8 @@
         ],
         "timeline": "Etwa 1 Woche",
         "guarantee": "Wenn wir danach zusammenarbeiten, wird die Gebühr für die Session voll angerechnet.",
-        "cta": "Blueprint Session buchen"
+        "cta": "Blueprint Session buchen",
+        "featured": false
       },
       {
         "name": "Launch Sprint",
@@ -245,7 +241,8 @@
         ],
         "timeline": "3 bis 4 Wochen",
         "guarantee": "Sie nehmen jeden Meilenstein ab, bevor Sie den nächsten bezahlen. Entspricht etwas nicht dem vereinbarten Umfang, bessere ich kostenlos nach.",
-        "cta": "Launch Sprint starten"
+        "cta": "Launch Sprint starten",
+        "featured": true
       },
       {
         "name": "Product Build",
@@ -260,13 +257,15 @@
         ],
         "timeline": "In Meilensteinen, geplant in Ihrer Blueprint Session",
         "guarantee": "Code, Domain und alle Zugänge gehören Ihnen vom ersten Tag an.",
-        "cta": "Product Build planen"
+        "cta": "Product Build planen",
+        "featured": false
       }
     ],
-    "note": "Sie suchen Verstärkung fürs Team? Ich bin offen für Senior-Positionen (remote) und für einen Umzug nach Deutschland. Sie führen eine Agentur? Wenn Ihr Team ausgelastet ist, übernehme ich Next.js-Projekte als White-Label-Partner.",
+    "note": "Sie suchen Verstärkung fürs Team? Ich bin offen für Senior-Positionen in Deutschland, remote oder hybrid. Sie führen eine Agentur? Wenn Ihr Team ausgelastet ist, übernehme ich Next.js-Projekte als White-Label-Partner.",
     "labels": {
       "timeline": "Zeitrahmen",
-      "guarantee": "Ihre Absicherung"
+      "guarantee": "Ihre Absicherung",
+      "recommended": "Empfehlung"
     }
   },
   "process": {
@@ -305,15 +304,15 @@
     "linkedinSource": "Empfehlung auf LinkedIn (Original auf Englisch)",
     "ratingsLabel": "Kundenbewertungen",
     "starsLabel": "Bewertet mit 5 von 5",
-    "clientNote": "Kundenbewertung, 5 von 5"
+    "clientNote": "Kundenbewertung, 5 von 5",
+    "photoSoon": "Foto folgt"
   },
   "about": {
     "kicker": "Über mich",
-    "title": "Seit 2021 remote, heute an einer Plattform mit über 10 Mio. Nutzern",
+    "title": "Seit 2019 baue ich Software fürs Web",
     "paragraphs": [
-      "Ich bin Matt, Senior Full-Stack Engineer aus Jerewan in Armenien. Seit 2021 arbeite ich remote für Teams in den USA und in Australien, und heute arbeite ich an einer Next.js-Plattform, die mehr als 10 Millionen Menschen nutzen.",
+      "Ich bin Matt, Senior Full-Stack Engineer mit Sitz in Deutschland. 2019 habe ich mit React-Native- und Web-Apps angefangen, seit 2021 arbeite ich remote für Teams in den USA und in Australien, und heute arbeite ich an einer Next.js-Plattform, die mehr als 10 Millionen Menschen nutzen.",
       "Mein Schwerpunkt ist das Frontend, aber ich baue das Ganze: Oberfläche, API, Datenbank, CI-Pipeline und Deployment. Auch kleine Kunden bekommen bei mir dieselben Tests, Security-Header und denselben lesbaren Code wie eine große Plattform.",
-      "Jerewan ist Berlin je nach Sommer- oder Winterzeit 2 bis 3 Stunden voraus. Ein Stand-up um 9 Uhr in Berlin ist bei mir später Vormittag oder Mittag. Für das richtige Team ziehe ich auch nach München.",
       "Die Wanderroute am Rand dieser Seite verrät, wo ich bin, wenn ich nicht am Rechner sitze: draußen in den Bergen.",
       "Ich bin nicht der Richtige, wenn Sie bis morgen ein Theme angepasst haben wollen oder das günstigste Angebot suchen. Ich bin der Richtige, wenn etwas sauber gebaut werden soll und dann einfach läuft."
     ],
@@ -324,19 +323,19 @@
       },
       {
         "label": "Standort",
-        "value": "Jerewan, Armenien (UTC+4)"
+        "value": "Deutschland"
       },
       {
         "label": "Arbeitsmodell",
-        "value": "Remote oder hybrid, Umzug nach München möglich"
+        "value": "Remote oder hybrid"
       },
       {
         "label": "Sprachen",
-        "value": "Englisch, Lebenslauf auch auf Deutsch"
+        "value": "Englisch, Lebenslauf auf Deutsch"
       },
       {
         "label": "Ausbildung",
-        "value": "B.Sc. Technische Informatik, Razi University"
+        "value": "B.Sc. Technische Informatik"
       }
     ],
     "photoAlt": "Porträt von Matt Hosseini"
@@ -349,7 +348,7 @@
         "name": "Frontend",
         "items": [
           "React",
-          "Next.js (App Router, SSR, SSG)",
+          "Next.js",
           "TypeScript",
           "Nuxt",
           "Tailwind CSS",
@@ -366,16 +365,15 @@
           "Go",
           "PostgreSQL",
           "Redis",
-          "REST APIs",
           "WebSockets"
         ]
       },
       {
-        "name": "Sicherheit und Qualität",
+        "name": "Sicherheit und Tests",
         "items": [
-          "Passkeys und TOTP mit Ory Kratos",
-          "CSP- und HSTS-Header",
-          "Rate Limiting",
+          "Passkeys",
+          "TOTP",
+          "Ory Kratos",
           "Playwright",
           "Vitest",
           "Cypress"
@@ -385,12 +383,11 @@
         "name": "Auslieferung",
         "items": [
           "Docker",
-          "Kubernetes (GKE)",
+          "Kubernetes",
           "Helm",
           "AWS",
           "GitLab CI",
-          "GitHub Actions",
-          "KI-Coding-Agents mit Tests und Review"
+          "GitHub Actions"
         ]
       }
     ]
@@ -400,12 +397,12 @@
     "title": "Bevor Sie fragen",
     "items": [
       {
-        "q": "Sie sitzen in Armenien. Wie klappt das mit einem Team in Deutschland?",
-        "a": "Jerewan ist Berlin je nach Sommer- oder Winterzeit 2 bis 3 Stunden voraus, wir teilen also den Großteil des europäischen Arbeitstags. Seit 2021 arbeite ich remote für Teams in den USA und Australien. Ein Umzug nach München ist für mich ebenfalls eine Option."
+        "q": "Wo sitzen Sie, und wie arbeiten Sie mit Teams?",
+        "a": "Ich lebe in Deutschland und arbeite remote oder hybrid. Seit 2021 arbeite ich mit Teams in den USA und in Australien, klare schriftliche Updates und asynchrone Zusammenarbeit gehören für mich dazu."
       },
       {
         "q": "Gibt es Ihren Lebenslauf auf Deutsch?",
-        "a": "Ja. Über den Button „Lebenslauf“ bekommen Sie das PDF in der Sprache, in der Sie gerade lesen. Im Kontaktbereich finden Sie beide Versionen, Deutsch und Englisch."
+        "a": "Ja. Über den Button „Lebenslauf“ erhalten Sie das PDF in der Sprache dieser Seite: auf der deutschen Seite Deutsch, auf der englischen Englisch."
       },
       {
         "q": "Was kostet eine Website?",
@@ -428,7 +425,7 @@
   "contact": {
     "kicker": "Kontakt",
     "title": "Lassen Sie uns sprechen",
-    "text": "Erzählen Sie mir, was Sie bauen oder welche Stelle Sie besetzen möchten. Ich antworte persönlich innerhalb eines Werktags, aus Jerewan (UTC+4).",
+    "text": "Erzählen Sie mir, was Sie bauen oder welche Stelle Sie besetzen möchten. Ich antworte persönlich innerhalb eines Werktags.",
     "email": "matt.hosseini.dev@gmail.com",
     "form": {
       "name": "Ihr Name",
@@ -452,28 +449,39 @@
       "successMail": "Ihr E-Mail-Programm sollte sich mit der fertigen Nachricht öffnen. Falls nicht, schreiben Sie mir an matt.hosseini.dev@gmail.com."
     },
     "resumeCta": "Lebenslauf herunterladen (PDF)",
-    "resumeNote": "Auf Deutsch und Englisch. Kein Tracking, keine Anmeldung.",
+    "resumeNote": "In der Sprache dieser Seite. Kein Tracking, keine Anmeldung.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "location": "Jerewan, Armenien. Remote, offen für München.",
-    "resumeOther": "Englische Version (PDF)"
+    "location": "In Deutschland. Remote oder hybrid."
   },
   "footer": {
-    "line": "Gebaut mit Next.js und GSAP. Der Quellcode ist öffentlich, schauen Sie ihn sich gern an, bevor Sie mich beauftragen.",
-    "rights": "Alle Rechte vorbehalten.",
-    "backToTop": "Nach oben",
-    "source": "Quellcode auf GitHub"
+    "rights": "Alle Rechte vorbehalten."
   },
-  "build": {
-    "caption": "Diese Seite ist genauso entstanden: statisches Next.js, zwei Sprachen, Animationen, die die Systemeinstellung „Bewegung reduzieren“ berücksichtigen, automatisch per CI veröffentlicht.",
+  "story": {
+    "url": "ihr-unternehmen.de",
     "headline": "Ihr Produkt. Live.",
     "button": "Jetzt starten",
-    "log": [
-      "$ pnpm build",
-      "✓ Kompiliert",
-      "✓ Seiten erzeugt: en, de",
-      "✓ Statische Seite exportiert",
-      "→ Veröffentlicht per GitHub Actions"
-    ]
+    "loading": "Lädt",
+    "stages": [
+      {
+        "chip": "Launch-Tag",
+        "score": "98",
+        "scoreLabel": "Tempo",
+        "note": "Sichere Verbindung"
+      },
+      {
+        "chip": "Ein Jahr später",
+        "score": "41",
+        "scoreLabel": "Tempo",
+        "note": "3 unsichere Pakete"
+      },
+      {
+        "chip": "Gebaut für Jahre",
+        "score": "98",
+        "scoreLabel": "Tempo",
+        "note": "Alle Tests bestanden"
+      }
+    ],
+    "caption": "Dieselbe Website zum Launch, ein Jahr später und gebaut für Jahre."
   }
 }

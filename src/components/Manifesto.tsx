@@ -4,57 +4,45 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 import { plain } from "@/lib/text";
 import { Sign } from "./Sign";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * The one orchestrated moment: the positioning statement is revealed word by word
- * while, beside it, a browser frame builds a page from a build log to a finished layout.
- * Desktop pins the section and scrubs; phones play it once when it comes into view.
- * Without JS or with reduced motion, everything is shown finished.
+ * The story in three sentences, one at a time. The section pins while the visitor scrolls,
+ * and the browser beside it acts out each sentence: a site on launch day, the same site a
+ * year later (slow, insecure, broken), and the site built to last.
+ * Without JS or with reduced motion, all sentences show and the frame shows the last stage.
  */
-export function Manifesto({ t, lang }: { t: Dictionary; lang: Locale }) {
+export function Manifesto({ t }: { t: Dictionary }) {
   const root = useRef<HTMLElement>(null);
-  const b = t.build;
+  const s = t.story;
+  const lines = t.manifesto.lines;
 
   useGSAP(
     () => {
+      const el = root.current!;
       const mm = gsap.matchMedia();
-      const build = (withWords: boolean) => {
-        const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-        if (withWords) tl.from(".word", { opacity: 0.14, stagger: 0.04, ease: "none", duration: 0.4 }, 0);
-        tl.from(".frame", { opacity: 0, y: 30, duration: 0.6 }, 0)
-          .set(".frame__log", { opacity: 1 }, 0)
-          .set(".frame__page", { "--fill": 0 }, 0)
-          .from(".frame__log li", { opacity: 0, x: -10, stagger: 0.35, duration: 0.3 }, 0.3)
-          .to(".frame__log", { opacity: 0, duration: 0.4 }, ">0.3")
-          .from(".frame__wire", { scaleX: 0, transformOrigin: "left center", stagger: 0.12, duration: 0.5 }, ">")
-          .from(".frame__img", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, "<0.2")
-          .from(".frame__title span", { opacity: 0, y: "0.4em", stagger: 0.08, duration: 0.4 }, ">-0.2")
-          .fromTo(".frame__page", { "--fill": 0 }, { "--fill": 1, duration: 0.6 }, ">")
-          .from(".frame__btn", { scale: 0, duration: 0.4, ease: "back.out(2)" }, "<0.2")
-          .from(".frame__receipt", { opacity: 0, y: 12, duration: 0.4 }, ">");
-        return tl;
-      };
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 861px) and (min-height: 740px)", () => {
-        const tl = build(true);
-        ScrollTrigger.create({
-          trigger: root.current,
+      mm.add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
+        el.classList.add("story--staged");
+        el.dataset.stage = "0";
+        const st = ScrollTrigger.create({
+          trigger: el,
           start: "top top",
-          end: "+=180%",
+          end: `+=${lines.length * 75}%`,
           pin: true,
-          scrub: 0.7,
-          animation: tl,
+          onUpdate: (self) => {
+            const stage = Math.min(lines.length - 1, Math.floor(self.progress * lines.length));
+            if (el.dataset.stage !== String(stage)) el.dataset.stage = String(stage);
+          },
         });
-      });
-      mm.add("(prefers-reduced-motion: no-preference) and ((max-width: 860px) or (max-height: 739px))", () => {
-        // phones: text stays readable; only the frame plays, once, when it scrolls in
-        const tl = build(false).pause();
-        tl.timeScale(1.6);
-        ScrollTrigger.create({ trigger: ".frame", start: "top 75%", once: true, onEnter: () => tl.play() });
+        return () => {
+          st.kill();
+          el.classList.remove("story--staged");
+          el.dataset.stage = String(lines.length - 1);
+        };
       });
       return () => mm.revert();
     },
@@ -62,55 +50,75 @@ export function Manifesto({ t, lang }: { t: Dictionary; lang: Locale }) {
   );
 
   return (
-    <section ref={root} className="section manifesto" aria-labelledby="manifesto-title">
-      <div className="manifesto__text">
+    <section ref={root} className="section story" data-stage={lines.length - 1} aria-labelledby="story-title">
+      <div className="story__text">
         <Sign>{t.manifesto.kicker}</Sign>
-        <div className="manifesto__lines">
-          {t.manifesto.lines.map((line, li) => {
-            const Tag = li === 0 ? "h2" : "p";
+        <div className="story__lines">
+          {lines.map((line, i) => {
+            const Tag = i === 0 ? "h2" : "p";
             return (
-            <Tag key={li} id={li === 0 ? "manifesto-title" : undefined} className="manifesto__line">
-              {plain(line)
-                .split(" ")
-                .map((w, wi) => (
-                  <span key={wi} className="word">
-                    {w}{" "}
-                  </span>
-                ))}
-            </Tag>
+              <Tag key={i} id={i === 0 ? "story-title" : undefined} className="story__line" data-i={i}>
+                {plain(line)}
+              </Tag>
             );
           })}
         </div>
+        <ol className="story__steps" aria-hidden="true">
+          {lines.map((_, i) => (
+            <li key={i} data-i={i} />
+          ))}
+        </ol>
       </div>
 
-      <figure className="frame" aria-label={b.caption}>
+      <figure className="frame" aria-label={s.caption}>
         <div className="frame__bar" aria-hidden="true">
           <i />
           <i />
           <i />
-          <span>matt-hosseini.dev/{lang}</span>
+          <span className="frame__url">
+            <svg className="frame__lock" viewBox="0 0 16 16" width="12" height="12">
+              <path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+            <svg className="frame__warn" viewBox="0 0 16 16" width="12" height="12">
+              <path d="M8 1.5l7 13H1zM8 6v4M8 12v.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
+            {s.url}
+          </span>
+          <span className="frame__chips">
+            {s.stages.map((st, i) => (
+              <b key={i} className="frame__chip" data-i={i}>
+                {st.chip}
+              </b>
+            ))}
+          </span>
         </div>
         <div className="frame__page" aria-hidden="true">
-          <ol className="frame__log">
-            {b.log.map((l) => (
-              <li key={l}>{l}</li>
-            ))}
-          </ol>
           <div className="frame__nav">
             <b className="frame__wire" />
             <b className="frame__wire frame__wire--short" />
           </div>
-          <p className="frame__title">
-            {b.headline.split(" ").map((w, i) => (
-              <span key={i}>{w} </span>
-            ))}
-          </p>
+          <p className="frame__title">{s.headline}</p>
           <b className="frame__wire frame__wire--text" />
           <b className="frame__wire frame__wire--text2" />
-          <span className="frame__btn">{b.button}</span>
+          <span className="frame__btn">{s.button}</span>
           <div className="frame__img" />
+          <div className="frame__badges">
+            {s.stages.map((st, i) => (
+              <span key={i} className="frame__badge" data-i={i}>
+                <strong>{st.score}</strong>
+                <span>
+                  {st.scoreLabel}
+                  <br />
+                  {st.note}
+                </span>
+              </span>
+            ))}
+          </div>
+          <span className="frame__loading">
+            <i />
+            {s.loading}
+          </span>
         </div>
-        <figcaption className="frame__receipt">{b.caption}</figcaption>
       </figure>
     </section>
   );

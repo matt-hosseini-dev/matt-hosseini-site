@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -34,13 +34,22 @@ export function Route() {
       setGeo((g) => (g && g.h === h && g.w === w ? g : { w, h, d }));
     };
     build();
-    const ro = new ResizeObserver(build);
+    // coalesce bursts (an FAQ answer animating open resizes the page every frame)
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(build);
+    });
     ro.observe(page);
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
   }, []);
 
-  // Draw on scroll.
-  useEffect(() => {
+  // Draw on scroll. A layout effect, so a rebuilt path gets its dash set before it is painted:
+  // otherwise it shows at the old dash length for one frame, which reads as a flash.
+  useLayoutEffect(() => {
     if (!geo || !svg.current) return;
     const line = svg.current.querySelectorAll<SVGPathElement>(".route__casing, .route__line");
     const guide = svg.current.querySelector<SVGPathElement>(".route__line")!;

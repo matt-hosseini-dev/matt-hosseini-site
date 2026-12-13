@@ -4,6 +4,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { asset, resumeFiles } from "@/lib/paths";
 import { Sign } from "./Sign";
+import { Glyph } from "./Icon";
+import { socialIcons } from "@/lib/tech";
 
 // Optional: a form backend such as Formspree (https://formspree.io/f/<id>). Without it the form
 // opens the visitor's mail app with the message filled in, so nothing is lost.
@@ -72,26 +74,20 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
             {c.email}
           </a>
           <div className="contact__links">
-            <a className="btn btn--line" href="https://www.linkedin.com/in/matt--dev/" rel="me noopener" target="_blank">
-              {c.linkedin}
+            <a className="btn btn--line btn--social" href="https://www.linkedin.com/in/matt--dev/" rel="me noopener" target="_blank">
+              <Glyph icon={socialIcons.linkedin} />
+              <span>{c.linkedin}</span>
             </a>
-            <a className="btn btn--line" href="https://github.com/matt-hosseini-dev" rel="me noopener" target="_blank">
-              {c.github}
+            <a className="btn btn--line btn--social" href="https://github.com/matt-hosseini-dev" rel="me noopener" target="_blank">
+              <Glyph icon={socialIcons.github} />
+              <span>{c.github}</span>
             </a>
           </div>
           <div className="contact__resume">
             <p>{c.resumeNote}</p>
             <div className="contact__links" style={{ marginTop: 0 }}>
-              <a className="btn btn--sign" href={asset(resumeFiles[lang])} download>
-                {c.resumeCta}
-              </a>
-              <a
-                className="btn btn--line"
-                href={asset(resumeFiles[lang === "en" ? "de" : "en"])}
-                download
-                hrefLang={lang === "en" ? "de" : "en"}
-              >
-                {c.resumeOther}
+              <a className="btn btn--sign" href={asset(resumeFiles[lang])} download hrefLang={lang} type="application/pdf">
+                <span>{c.resumeCta}</span>
               </a>
             </div>
             <p>{c.location}</p>
@@ -128,7 +124,7 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
             <textarea id="cf-message" name="message" required />
           </div>
           <button className="btn btn--sign" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? f.sending : f.send}
+            <span>{status === "sending" ? f.sending : f.send}</span>
           </button>
           <p className="form__status" role="status" aria-live="polite">
             {status === "sent" ? (endpoint ? f.success : f.successMail) : status === "error" ? f.error : ""}
