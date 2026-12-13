@@ -68,11 +68,9 @@ export function Hero({ t }: { t: Dictionary }) {
     if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const map = hero.querySelector<HTMLElement>(".hero__map")!;
     const letters = Array.from(hero.querySelectorAll<HTMLElement>(".hero__ch"));
-    // lens coordinates live on the map, so the lens stays on the same spot of the map as it moves
-    const lensX = gsap.quickTo(map, "--mx", { duration: 0.45, ease: "power3.out" });
-    const lensY = gsap.quickTo(map, "--my", { duration: 0.45, ease: "power3.out" });
-    const mapX = gsap.quickTo(map, "x", { duration: 1.2, ease: "power3.out" });
-    const mapY = gsap.quickTo(map, "y", { duration: 1.2, ease: "power3.out" });
+    const pin = hero.querySelector<HTMLElement>(".hero__pin")!;
+    // The marker replaces the system cursor here, so it is placed directly on every event:
+    // no easing, no lag. The lens is set the same way, on the map's own coordinates.
     let centers: { x: number; y: number }[] = [];
     let ready = false;
     let leaveTimer = 0;
@@ -87,8 +85,7 @@ export function Hero({ t }: { t: Dictionary }) {
     const settle = () => {
       gsap.to(letters, { "--s": 118, duration: 0.9, ease: "power3.out", overwrite: "auto" });
       gsap.to(map, { "--r": 0, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-      mapX(0);
-      mapY(0);
+      pin.dataset.on = "false";
     };
     // the intro sets the widths; start reacting to the name once it is done
     const start = window.setTimeout(() => {
@@ -96,18 +93,19 @@ export function Hero({ t }: { t: Dictionary }) {
       ready = true;
     }, 2000);
 
-    const move = (cx: number, cy: number) => {
+    const move = (cx: number, cy: number, overLink = false) => {
       const box = hero.getBoundingClientRect();
       const x = cx - box.left;
       const y = cy - box.top;
       if (y < 0 || y > box.height) return;
       window.clearTimeout(leaveTimer);
       const m = map.getBoundingClientRect();
-      lensX(cx - m.left);
-      lensY(cy - m.top);
+      map.style.setProperty("--mx", `${cx - m.left}`);
+      map.style.setProperty("--my", `${cy - m.top}`);
+      pin.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      // over a button the normal pointer comes back and the marker steps aside
+      pin.dataset.on = overLink ? "false" : "true";
       gsap.to(map, { "--r": Math.min(260, box.width * 0.32), duration: 0.5, ease: "power2.out", overwrite: "auto" });
-      mapX((x / box.width - 0.5) * -24);
-      mapY((y / box.height - 0.5) * -16);
       if (!ready) return;
       const reach = Math.max(180, box.width * 0.18);
       letters.forEach((l, i) => {
@@ -121,7 +119,8 @@ export function Hero({ t }: { t: Dictionary }) {
 
     // letter positions are read fresh at the start of every hover or touch
     const onEnter = () => ready && measure();
-    const onPointer = (e: PointerEvent) => move(e.clientX, e.clientY);
+    const onPointer = (e: PointerEvent) =>
+      move(e.clientX, e.clientY, !!(e.target as Element).closest("a, button"));
     const onTouch = (e: TouchEvent) => {
       if (e.type === "touchstart") onEnter();
       const p = e.touches[0];
@@ -169,8 +168,8 @@ export function Hero({ t }: { t: Dictionary }) {
             <path key={i} d={c.d} className={c.major ? "major" : undefined} />
           ))}
         </svg>
-        <span className="hero__pin" />
       </div>
+      <span className="hero__pin" aria-hidden="true" data-on="false" />
       <div className="hero__inner">
         <p className="hero__status hero__reveal">{t.hero.availability}</p>
         <h1 id="hero-name" className="hero__name">

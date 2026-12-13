@@ -114,6 +114,14 @@ export function Manifesto({ t }: { t: Dictionary }) {
               </span>
             ))}
           </div>
+          <span className="frame__shine" />
+          <span className="frame__sparkles">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
           <span className="frame__loading">
             <i />
             {s.loading}

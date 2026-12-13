@@ -15,7 +15,7 @@ function split(value: string) {
 }
 
 /**
- * Numbers from shipped work. They count up from 0 like a stopwatch when the strip scrolls in.
+ * Numbers from shipped work. They count up from 0 like a stopwatch once the strip is in view.
  * The server renders the final numbers, so without JS or with reduced motion they are simply there.
  */
 export function Proof({ t }: { t: Dictionary }) {
@@ -26,28 +26,28 @@ export function Proof({ t }: { t: Dictionary }) {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const nums = gsap.utils.toArray<HTMLElement>(".proof__num");
-        nums.forEach((el) => {
+        // one timeline, started when the strip is well inside the screen (not at its edge),
+        // and replayed each time the visitor scrolls back down to it
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: root.current, start: "top 70%", toggleActions: "play none none reset" },
+        });
+        tl.from(".proof__list li", { y: 18, opacity: 0, stagger: 0.1, duration: 0.6, ease: "power3.out" }, 0);
+        nums.forEach((el, i) => {
           const target = Number(el.dataset.n);
           const counter = { v: 0 };
           el.textContent = "0";
-          gsap.to(counter, {
-            v: target,
-            duration: 1.6 + Math.min(target, 100) / 120,
-            ease: "power2.out",
-            snap: { v: 1 },
-            onUpdate: () => {
-              el.textContent = String(Math.round(counter.v));
+          tl.to(
+            counter,
+            {
+              v: target,
+              duration: 2.2,
+              ease: "power3.out",
+              onUpdate: () => {
+                el.textContent = String(Math.round(counter.v));
+              },
             },
-            scrollTrigger: { trigger: root.current, start: "top 85%", once: true },
-          });
-        });
-        gsap.from(".proof__list li", {
-          y: 18,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 0.7,
-          ease: "power3.out",
-          scrollTrigger: { trigger: root.current, start: "top 85%", once: true },
+            0.15 + i * 0.1,
+          );
         });
       });
       return () => mm.revert();

@@ -34,15 +34,17 @@ export function Route() {
       setGeo((g) => (g && g.h === h && g.w === w ? g : { w, h, d }));
     };
     build();
-    // coalesce bursts (an FAQ answer animating open resizes the page every frame)
-    let raf = 0;
+    // The svg has a fixed pixel height, so a page that grows or shrinks (an FAQ answer
+    // animating open) leaves the drawn trail untouched. Rebuild once the page settles,
+    // not every frame: rebuilding mid-animation is what made the trail flicker.
+    let timer = 0;
     const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(build);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(build, 250);
     });
     ro.observe(page);
     return () => {
-      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
       ro.disconnect();
     };
   }, []);
@@ -128,7 +130,7 @@ export function Route() {
       aria-hidden="true"
       focusable="false"
       viewBox={geo ? `0 0 ${geo.w} ${geo.h}` : undefined}
-      preserveAspectRatio="none"
+      style={geo ? { height: geo.h } : undefined}
     >
       {geo && (
         <>

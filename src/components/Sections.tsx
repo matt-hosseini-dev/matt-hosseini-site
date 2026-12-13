@@ -5,6 +5,7 @@ import { clientRatings, recommendations } from "@content/testimonials";
 import { Sign } from "./Sign";
 import { TechTag } from "./Icon";
 import { Photo } from "./Photo";
+import { ScrollText } from "./ScrollText";
 
 function Head({ id, kicker, title, intro }: { id: string; kicker: string; title: string; intro?: string }) {
   return (
@@ -130,18 +131,6 @@ export function LeadMagnet({ t }: { t: Dictionary }) {
   );
 }
 
-function Stars({ label }: { label: string }) {
-  return (
-    <span className="stars" role="img" aria-label={label}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
-          <path fill="currentColor" d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L10 14.9l-5.3 2.9 1.1-5.9L1.4 7.8l6-.8z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -180,7 +169,6 @@ export function Testimonials({ t, lang }: { t: Dictionary; lang: Locale }) {
                 <span>{c.company}</span>
               </div>
             </div>
-            <Stars label={s.starsLabel} />
             <p className="person__project">{c.project[lang]}</p>
             {c.quote ? <p className="person__quote">“{c.quote[lang]}”</p> : null}
             <span className="person__source">{s.clientNote}</span>
@@ -214,11 +202,7 @@ export function About({ t }: { t: Dictionary }) {
     <section id="about" className="section" aria-labelledby="about-title">
       <Head id="about-title" kicker={a.kicker} title={a.title} />
       <div className="about">
-        <div className="about__text">
-          {a.paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
+        <ScrollText paragraphs={a.paragraphs} />
         <Photo src={asset("/img/matt.jpg")} alt={a.photoAlt} />
       </div>
       <dl className="facts">

@@ -1,7 +1,8 @@
 /**
  * Testimonials.
  *
- * `recommendations` are real, public LinkedIn recommendations, quoted word for word (excerpts; […] marks a cut)
+ * `recommendations` are real, public LinkedIn recommendations, quoted word for word (excerpts; […] marks a cut, and [Matt] replaces the name the
+ * writer used, as Matt goes by Matt now)
  * (source: LinkedIn data export, Recommendations_Received.csv). Do not edit the quotes.
  *
  * `avatar` is an optional photo path under /public (for example "/img/people/amir-gorji.jpg").
@@ -26,7 +27,7 @@ export const recommendations: Recommendation[] = [
     company: "Hesaba",
     relation: "Worked together for two years on Satek",
     quote:
-      "I had the pleasure of working directly with Mahdi for about two years on the Satek project, where his expertise and leadership made a significant impact on our success. During that time, he developed more than two React Native apps for both iOS and Android, as well as several desktop apps for macOS, Windows, and Linux.",
+      "I had the pleasure of working directly with [Matt] for about two years on the Satek project, where his expertise and leadership made a significant impact on our success. During that time, he developed more than two React Native apps for both iOS and Android, as well as several desktop apps for macOS, Windows, and Linux.",
   },
   {
     name: "Amir Gorji",
@@ -42,7 +43,7 @@ export const recommendations: Recommendation[] = [
     company: "Self-employed",
     relation: "Colleague",
     quote:
-      "Seyed Mahdi Hosseini is a true master in coding, known for crafting clean, efficient code and delivering user-focused solutions. […] His expertise and mentorship have been invaluable, making him an exceptional developer and leader.",
+      "[Matt] is a true master in coding, known for crafting clean, efficient code and delivering user-focused solutions. […] His expertise and mentorship have been invaluable, making him an exceptional developer and leader.",
   },
 ];
 
