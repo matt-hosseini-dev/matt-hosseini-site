@@ -57,22 +57,28 @@ export function Route() {
       return;
     }
 
-    // length lookup by y so the tip tracks a fixed point in the viewport
-    const samples: { len: number; y: number }[] = [];
-    for (let i = 0; i <= 400; i++) {
-      const len = (total * i) / 400;
-      samples.push({ len, y: guide.getPointAtLength(len).y });
+    // Length lookup by y, linearly interpolated between dense samples so the tip
+    // moves continuously instead of stepping from sample to sample.
+    const N = Math.max(400, Math.ceil(total / 4));
+    const lens = new Float32Array(N + 1);
+    const ys = new Float32Array(N + 1);
+    for (let i = 0; i <= N; i++) {
+      lens[i] = (total * i) / N;
+      ys[i] = guide.getPointAtLength(lens[i]).y;
     }
     const lenAtY = (y: number) => {
-      if (y <= samples[0].y) return 0;
+      if (y <= ys[0]) return 0;
+      if (y >= ys[N]) return total;
       let lo = 0;
-      let hi = samples.length - 1;
-      while (lo < hi) {
+      let hi = N;
+      while (hi - lo > 1) {
         const mid = (lo + hi) >> 1;
-        if (samples[mid].y < y) lo = mid + 1;
+        if (ys[mid] <= y) lo = mid;
         else hi = mid;
       }
-      return samples[lo].len;
+      const span = ys[hi] - ys[lo];
+      const t = span > 0 ? (y - ys[lo]) / span : 0;
+      return lens[lo] + (lens[hi] - lens[lo]) * t;
     };
 
     line.forEach((p) => {
@@ -80,15 +86,25 @@ export function Route() {
       p.style.strokeDashoffset = `${total}`;
     });
 
-    const pageTop = () => svg.current!.getBoundingClientRect().top + window.scrollY;
     const update = () => {
-      const tipY = window.scrollY + window.innerHeight * 0.62 - pageTop();
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const len = atEnd ? total : lenAtY(tipY);
-      line.forEach((p) => (p.style.strokeDashoffset = `${total - len}`));
+      const vh = window.innerHeight;
+      const scroll = window.scrollY;
+      const max = Math.max(0, document.documentElement.scrollHeight - vh);
+      const top = svg.current!.getBoundingClientRect().top + scroll;
+      let tipY = scroll + vh * 0.62 - top;
+      // Over the last screen of scrolling, ease the tip toward the trail's end so it
+      // arrives exactly at the bottom instead of snapping there.
+      const shortfall = ys[N] - (max + vh * 0.62 - top);
+      if (shortfall > 0) {
+        const t = Math.min(1, Math.max(0, (scroll - (max - vh)) / vh));
+        tipY += shortfall * t;
+      }
+      const len = lenAtY(tipY);
+      const offset = `${total - len}`;
+      line.forEach((p) => (p.style.strokeDashoffset = offset));
       const pt = guide.getPointAtLength(len);
-      hiker.setAttribute("cx", `${pt.x}`);
-      hiker.setAttribute("cy", `${pt.y}`);
+      hiker.setAttribute("cx", pt.x.toFixed(2));
+      hiker.setAttribute("cy", pt.y.toFixed(2));
       hiker.style.opacity = len > 2 ? "1" : "0";
     };
     const st = ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: update });
