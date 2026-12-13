@@ -404,8 +404,9 @@ p {
   .header .header__cv {
     display: inline-flex;
     margin-left: auto;
-    min-height: 2.4rem;
-    padding: 0.4rem 0.9rem;
+    /* same height as the round menu button beside it */
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
   }
   .menu-toggle {
     display: inline-grid;
@@ -1466,7 +1467,7 @@ p {
   margin: 0;
   padding: 0 0 0 1.25rem;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1.25rem;
   flex: none;
 }
