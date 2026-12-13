@@ -11,12 +11,16 @@
     "testimonials": "References",
     "contact": "Contact",
     "resume": "Resume (PDF)",
-    "langSwitch": "Deutsch",
-    "skip": "Skip to content"
+    "langSwitch": "Language",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "label": "Main",
+    "resumeShort": "CV"
   },
   "hero": {
     "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Yerevan, working remote.",
-    "headline": "You're looking at the proof.",
+    "headline": "Websites and web apps, built like a 10M-user platform.",
     "sub": "I work on a web platform used by 10M+ people, and I build websites and web apps for businesses. I do the whole build myself, from the first design to a secure launch.",
     "primaryCta": "Start a project",
     "secondaryCta": "See the work",
@@ -297,7 +301,7 @@
   "testimonials": {
     "kicker": "References",
     "title": "What people I worked with say",
-    "intro": "Recommendations from engineers I worked with, quoted from LinkedIn, plus ratings from freelance clients.",
+    "intro": "Ratings from freelance clients, and recommendations from engineers I worked with. On LinkedIn I appear under my full name, Seyed Mahdi Hosseini.",
     "linkedinSource": "Recommendation on LinkedIn",
     "ratingsLabel": "Client ratings",
     "starsLabel": "Rated 5 out of 5",

@@ -29,7 +29,7 @@ pnpm check:copy     # EN/DE key parity and banned-pattern checks
 
 ## Contact form
 
-Without configuration the form opens the visitor's mail app with the message filled in. To receive messages directly, create a free Formspree or Web3Forms form and set the repository variable `FORM_ENDPOINT` (Settings, Secrets and variables, Actions, Variables). The next deploy picks it up.
+Without configuration the form opens the visitor's mail app with the message filled in. To receive messages directly, create a free Formspree form and set the repository variable `FORM_ENDPOINT` (Settings, Secrets and variables, Actions, Variables). The next deploy picks it up.
 
 ## Deploy
 

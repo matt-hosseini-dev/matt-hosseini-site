@@ -5,7 +5,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import { asset, resumeFiles } from "@/lib/paths";
 import { Sign } from "./Sign";
 
-// Optional: a form backend such as Formspree or Web3Forms. Without it the form
+// Optional: a form backend such as Formspree (https://formspree.io/f/<id>). Without it the form
 // opens the visitor's mail app with the message filled in, so nothing is lost.
 const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
 
@@ -31,7 +31,8 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "");
     const email = String(data.get("email") ?? "");
     const message = String(data.get("message") ?? "");
@@ -51,8 +52,8 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
         body: JSON.stringify({ name, email, topic: type, message, subject, language: lang }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      form.reset();
       setStatus("sent");
-      e.currentTarget.reset();
     } catch {
       setStatus("error");
     }
@@ -97,7 +98,13 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
           </div>
         </div>
 
-        <form className="form" onSubmit={onSubmit} noValidate={false}>
+        <form
+          className="form"
+          onSubmit={onSubmit}
+          method="post"
+          action={endpoint || `mailto:${c.email}`}
+          encType={endpoint ? undefined : "text/plain"}
+        >
           <div className="form__row">
             <div className="field">
               <label htmlFor="cf-name">{f.name}</label>

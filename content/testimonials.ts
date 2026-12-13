@@ -56,7 +56,7 @@ export const clientRatings: ClientRating[] = [
     company: "Coffee",
     project: {
       en: "Collaboration app: live meetings, chat, tasks and scheduling (React, TypeScript, Electron)",
-      de: "Kollaborations-App: Meetings, Chat, Aufgaben und Terminplanung (React, TypeScript, Electron)",
+      de: "App für Teamarbeit: Live-Meetings, Chat, Aufgaben und Terminplanung (React, TypeScript, Electron)",
     },
     rating: 5,
     quote: null,

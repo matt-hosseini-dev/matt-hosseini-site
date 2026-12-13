@@ -31,7 +31,7 @@ export function Manifesto({ t, lang }: { t: Dictionary; lang: Locale }) {
           .set(".frame__page", { "--fill": 0 }, 0)
           .from(".frame__log li", { opacity: 0, x: -10, stagger: 0.35, duration: 0.3 }, 0.3)
           .to(".frame__log", { opacity: 0, duration: 0.4 }, ">0.3")
-          .from(".frame__wire", { scaleX: 0, transformOrigin: "left center", stagger: 0.12, duration: 0.5 }, "<")
+          .from(".frame__wire", { scaleX: 0, transformOrigin: "left center", stagger: 0.12, duration: 0.5 }, ">")
           .from(".frame__img", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, "<0.2")
           .from(".frame__title span", { opacity: 0, y: "0.4em", stagger: 0.08, duration: 0.4 }, ">-0.2")
           .fromTo(".frame__page", { "--fill": 0 }, { "--fill": 1, duration: 0.6 }, ">")
@@ -39,7 +39,7 @@ export function Manifesto({ t, lang }: { t: Dictionary; lang: Locale }) {
           .from(".frame__receipt", { opacity: 0, y: 12, duration: 0.4 }, ">");
         return tl;
       };
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 861px)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 861px) and (min-height: 740px)", () => {
         const tl = build(true);
         ScrollTrigger.create({
           trigger: root.current,
@@ -50,7 +50,7 @@ export function Manifesto({ t, lang }: { t: Dictionary; lang: Locale }) {
           animation: tl,
         });
       });
-      mm.add("(prefers-reduced-motion: no-preference) and (max-width: 860px)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and ((max-width: 860px) or (max-height: 739px))", () => {
         // phones: text stays readable; only the frame plays, once, when it scrolls in
         const tl = build(false).pause();
         tl.timeScale(1.6);
@@ -65,9 +65,11 @@ export function Manifesto({ t, lang }: { t: Dictionary; lang: Locale }) {
     <section ref={root} className="section manifesto" aria-labelledby="manifesto-title">
       <div className="manifesto__text">
         <Sign>{t.manifesto.kicker}</Sign>
-        <h2 id="manifesto-title" className="manifesto__lines">
-          {t.manifesto.lines.map((line, li) => (
-            <span key={li} className="manifesto__line">
+        <div className="manifesto__lines">
+          {t.manifesto.lines.map((line, li) => {
+            const Tag = li === 0 ? "h2" : "p";
+            return (
+            <Tag key={li} id={li === 0 ? "manifesto-title" : undefined} className="manifesto__line">
               {plain(line)
                 .split(" ")
                 .map((w, wi) => (
@@ -75,9 +77,10 @@ export function Manifesto({ t, lang }: { t: Dictionary; lang: Locale }) {
                     {w}{" "}
                   </span>
                 ))}
-            </span>
-          ))}
-        </h2>
+            </Tag>
+            );
+          })}
+        </div>
       </div>
 
       <figure className="frame" aria-label={b.caption}>

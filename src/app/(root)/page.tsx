@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   alternates: {
     canonical: `${siteUrl}/en/`,
-    languages: { en: `${siteUrl}/en/`, de: `${siteUrl}/de/`, "x-default": `${siteUrl}/` },
+    languages: { en: `${siteUrl}/en/`, de: `${siteUrl}/de/`, "x-default": `${siteUrl}/en/` },
   },
 };
 
@@ -40,10 +40,10 @@ export default function LanguageGate() {
       </noscript>
       <p className="gate__name">Matt Hosseini</p>
       <p className="gate__choose">
-        <a href={`${basePath}/en/`} hrefLang="en">
+        <a href={`${basePath}/en/`} hrefLang="en" lang="en">
           English
         </a>
-        <a href={`${basePath}/de/`} hrefLang="de">
+        <a href={`${basePath}/de/`} hrefLang="de" lang="de">
           Deutsch
         </a>
       </p>

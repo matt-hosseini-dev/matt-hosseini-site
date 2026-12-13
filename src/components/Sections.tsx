@@ -121,6 +121,20 @@ export function Testimonials({ t, lang }: { t: Dictionary; lang: Locale }) {
   return (
     <section id="testimonials" className="section section--ink on-ink" aria-labelledby="testimonials-title">
       <Head id="testimonials-title" kicker={s.kicker} title={s.title} intro={s.intro} />
+      <ul className="ratings" aria-label={s.ratingsLabel}>
+        {clientRatings.map((c) => (
+          <li key={c.name} className="rating">
+            <Stars label={s.starsLabel} />
+            <div className="rating__who">
+              <b>{c.name}</b>
+              <span>
+                {c.company}. {c.project[lang]}
+              </span>
+              {c.quote ? <p style={{ marginTop: ".5rem" }}>“{c.quote[lang]}”</p> : null}
+            </div>
+          </li>
+        ))}
+      </ul>
       <div className="quotes">
         {recommendations.map((r) => (
           <figure key={r.name} className="quote">
@@ -137,19 +151,6 @@ export function Testimonials({ t, lang }: { t: Dictionary; lang: Locale }) {
           </figure>
         ))}
       </div>
-      <ul className="ratings" aria-label={s.ratingsLabel}>
-        {clientRatings.map((c) => (
-          <li key={c.name} className="rating">
-            <Stars label={s.starsLabel} />
-            <div className="rating__who">
-              <b>{c.name}</b>
-              <span>{c.project[lang]}</span>
-              {c.quote ? <p style={{ marginTop: ".5rem" }}>“{c.quote[lang]}”</p> : null}
-            </div>
-            <span className="rating__note">{s.clientNote}</span>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

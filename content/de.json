@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Matt Hosseini | Senior Full-Stack Engineer für Websites und Webprodukte",
-    "description": "Senior Full-Stack Engineer aus Jerewan. Ich baue Websites und Webprodukte, die im Betrieb halten, mit derselben Sicherheit, denselben Tests und derselben CI wie auf einer Plattform mit über 10 Mio. Nutzern. Auf Deutsch und Englisch.",
+    "description": "Senior Full-Stack Engineer aus Jerewan. Ich baue Websites und Webprodukte, die im Produktivbetrieb zuverlässig laufen, mit derselben Sicherheit, denselben Tests und derselben CI wie auf einer Plattform mit über 10 Mio. Nutzern. Auf Deutsch und Englisch.",
     "ogTitle": "Sie sehen gerade den Beweis. Matt Hosseini, Senior Full-Stack Engineer"
   },
   "nav": {
@@ -11,12 +11,16 @@
     "testimonials": "Referenzen",
     "contact": "Kontakt",
     "resume": "Lebenslauf (PDF)",
-    "langSwitch": "English",
-    "skip": "Zum Inhalt springen"
+    "langSwitch": "Sprache",
+    "skip": "Zum Inhalt springen",
+    "menu": "Menü",
+    "close": "Schließen",
+    "label": "Hauptnavigation",
+    "resumeShort": "CV"
   },
   "hero": {
     "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Jerewan, remote.",
-    "headline": "Sie sehen gerade den Beweis.",
+    "headline": "Websites und Web-Apps, gebaut wie eine Plattform mit 10 Mio. Nutzern.",
     "sub": "Ich arbeite an einer Webplattform mit über 10 Mio. Nutzern und baue Websites und Web-Apps für Unternehmen. Vom ersten Entwurf bis zum sicheren Launch mache ich alles selbst.",
     "primaryCta": "Projekt anfragen",
     "secondaryCta": "Projekte ansehen",
@@ -35,12 +39,12 @@
         "label": "Länder, in denen diese Plattform genutzt wird"
       },
       {
-        "value": "50%",
+        "value": "50 %",
         "label": "weniger doppelte API-Anfragen nach einem Fix beim Datenladen"
       },
       {
         "value": "7+",
-        "label": "Jahre Webentwicklung für den Produktivbetrieb"
+        "label": "Jahre Erfahrung mit Webanwendungen im Produktivbetrieb"
       }
     ]
   },
@@ -68,7 +72,7 @@
         "tag": "Plattform mit großer Reichweite",
         "problem": "Eine Next.js-Plattform mit über 10 Mio. Nutzern brauchte einen sichereren Login, ohne dass Support- und Verifizierungskosten steigen.",
         "did": "Den Login auf 5 MFA-Methoden erweitert, darunter Passkeys und TOTP, auf Basis von Ory Kratos. Nonce-basierte CSP, HSTS und Rate Limiting mit Redis eingeführt. Die Hydration von React Query korrigiert, damit Seiten keine Daten mehr nachladen, die der Server schon geliefert hat. Ausgeliefert über GitLab CI, Helm und GKE, abgesichert mit Playwright-Tests.",
-        "result": "40% geringere Verifizierungskosten. 50% weniger doppelte API-Anfragen. Ein sichererer Login für Nutzer in über 110 Ländern.",
+        "result": "40 % geringere Verifizierungskosten. 50 % weniger doppelte API-Anfragen. Ein sichererer Login für Nutzer in über 110 Ländern.",
         "stack": [
           "Next.js",
           "Turborepo",
@@ -80,7 +84,7 @@
           "GKE"
         ],
         "metric": {
-          "value": "-40%",
+          "value": "-40 %",
           "label": "Verifizierungskosten"
         }
       },
@@ -92,8 +96,8 @@
         "location": "Remote, Team in Kalifornien",
         "tag": "Mandantenfähiges SaaS",
         "problem": "Eine AdTech-SaaS-Plattform für viele Kundenorganisationen hatte eine anfällige, selbst gebaute Authentifizierung und häufig fehlschlagende Anfragen.",
-        "did": "Organisationen und Login auf Clerk umgestellt und damit rund 90% des eigenen Auth-Codes entfernt. Das Frontend mit dem Next.js App Router gebaut: 28 Routenmodule, über 250 Komponenten und ein typisierter Client für 135 REST-Endpunkte mit automatischen Wiederholungen. Dazu ein Qualitäts-Gate in der CI.",
-        "result": "30% weniger fehlgeschlagene Anfragen. 30% weniger Bugs im Produktivbetrieb. Deutlich weniger Auth-Code, der gepflegt werden muss.",
+        "did": "Organisationen und Login auf Clerk umgestellt und damit rund 90 % des eigenen Auth-Codes entfernt. Das Frontend mit dem Next.js App Router gebaut: 28 Routenmodule, über 250 Komponenten und ein typisierter Client für 135 REST-Endpunkte mit automatischen Wiederholversuchen. Dazu ein Qualitäts-Gate in der CI.",
+        "result": "30 % weniger fehlgeschlagene Anfragen. 30 % weniger Bugs im Produktivbetrieb. Deutlich weniger Auth-Code, der gepflegt werden muss.",
         "stack": [
           "Next.js App Router",
           "TypeScript",
@@ -115,7 +119,7 @@
         "tag": "Migration eines Altsystems",
         "problem": "Eine Backbone.js-App bremste jedes neue Feature aus und lud für die Werkstätten langsam.",
         "did": "Die App Schritt für Schritt auf React Micro-Frontends migriert und migrierte Abläufe über Feature Flags freigegeben. Echtzeit-Zusammenarbeit an Werkstattaufträgen mit Pusher und Stream Chat gebaut. Ein Designsystem in Storybook aufgesetzt und 3 Entwickler betreut.",
-        "result": "Erster Seitenaufbau 20% schneller. UI-Features 25% schneller ausgeliefert. CI-Kosten 20% niedriger.",
+        "result": "Erster Seitenaufbau 20 % schneller. UI-Features 25 % schneller ausgeliefert. CI-Kosten 20 % niedriger.",
         "stack": [
           "React",
           "Micro-frontends",
@@ -125,7 +129,7 @@
           "Storybook"
         ],
         "metric": {
-          "value": "20%",
+          "value": "20 %",
           "label": "schnellerer erster Seitenaufbau"
         }
       },
@@ -138,7 +142,7 @@
         "tag": "App für Zusammenarbeit in Echtzeit",
         "problem": "Ein Tool für Teamarbeit brauchte einen gemeinsamen Desktop- und Web-Client für Live-Meetings, Chat, Aufgaben und Terminplanung.",
         "did": "Den Client mit React, TypeScript und Electron gebaut, mit WebSockets und React Query. Ein Designsystem in Storybook erstellt, das in über 50 Modulen genutzt wird. Jest, Cypress und Sentry eingeführt, damit Fehler auffallen, bevor Nutzer sie bemerken.",
-        "result": "30% weniger Bugs im Produktivbetrieb. Eine einheitliche Oberfläche über mehr als 50 Module.",
+        "result": "30 % weniger Bugs im Produktivbetrieb. Eine einheitliche Oberfläche über mehr als 50 Module.",
         "stack": [
           "React",
           "TypeScript",
@@ -149,7 +153,7 @@
           "Cypress"
         ],
         "metric": {
-          "value": "-30%",
+          "value": "-30 %",
           "label": "Bugs im Produktivbetrieb"
         }
       },
@@ -161,8 +165,8 @@
         "location": "Remote, Kundenprojekt",
         "tag": "Komplette Plattform aus einer Hand",
         "problem": "Ein Trading-Coach brauchte eine vollständige Plattform mit Rechts-nach-links-Layout (RTL): bezahlte Mitgliedschaften, Support und Seiten, die das Team ohne Entwickler bearbeiten kann.",
-        "did": "Alles selbst entworfen und gebaut: Backend in Go mit Gin, PostgreSQL, Redis und MinIO, ein serverseitig gerendertes Frontend mit Nuxt, VIP-Abos, ein Ticketsystem, ein Adminbereich, ein Page Builder mit Drag and Drop und Trading-Widgets. Deployment mit Docker und Nginx.",
-        "result": "Backend, Frontend, Adminbereich und Deployment mit Docker aus einer Hand. Mit dem Page Builder pflegt das Team seine Seiten ohne Entwickler.",
+        "did": "Alles selbst entworfen und gebaut: Backend in Go mit Gin, PostgreSQL, Redis und MinIO, ein serverseitig gerendertes Frontend mit Nuxt, VIP-Abos, ein Ticketsystem, ein Adminbereich, ein Seitenbaukasten mit Drag-and-drop und Trading-Widgets. Deployment mit Docker und Nginx.",
+        "result": "Backend, Frontend, Adminbereich und Deployment mit Docker aus einer Hand. Mit dem Seitenbaukasten pflegt das Team seine Seiten ohne Entwickler.",
         "stack": [
           "Go",
           "Gin",
@@ -259,7 +263,7 @@
         "cta": "Product Build planen"
       }
     ],
-    "note": "Sie suchen Verstärkung fürs Team? Ich bin offen für Senior-Positionen (remote) und für einen Umzug nach Deutschland. Sie führen eine Agentur? Wenn Ihr Team ausgelastet ist, übernehme ich Next.js-Projekte als White Label.",
+    "note": "Sie suchen Verstärkung fürs Team? Ich bin offen für Senior-Positionen (remote) und für einen Umzug nach Deutschland. Sie führen eine Agentur? Wenn Ihr Team ausgelastet ist, übernehme ich Next.js-Projekte als White-Label-Partner.",
     "labels": {
       "timeline": "Zeitrahmen",
       "guarantee": "Ihre Absicherung"
@@ -290,14 +294,14 @@
   "leadMagnet": {
     "kicker": "Kostenlos, ohne Telefonat",
     "title": "Verliert Ihre Website Kunden?",
-    "text": "Schicken Sie mir Ihre URL. Innerhalb von 3 Werktagen bekommen Sie ein kurzes Video und eine Zusammenfassung auf einer Seite zu Ladezeit, mobiler Darstellung, Security-Headern und SEO-Grundlagen, dazu die 3 wichtigsten Verbesserungen. Die können Sie an jeden Entwickler weitergeben.",
+    "text": "Schicken Sie mir Ihre URL. Innerhalb von 3 Werktagen erhalten Sie ein kurzes Video und eine einseitige Zusammenfassung zu Ladezeit, mobiler Darstellung, Security-Headern und SEO-Grundlagen, dazu die 3 wichtigsten Verbesserungen. Diese können Sie an jeden Entwickler weitergeben.",
     "cta": "Kostenlosen Website-Check anfordern",
     "fineprint": "Auf Deutsch oder Englisch. Kein Verkaufsgespräch, kein Newsletter, außer Sie wünschen sich einen."
   },
   "testimonials": {
     "kicker": "Referenzen",
     "title": "Was Kollegen und Kunden sagen",
-    "intro": "Empfehlungen von Entwicklern, mit denen ich gearbeitet habe, im englischen Original von LinkedIn, dazu Bewertungen von Kunden aus Freelance-Projekten.",
+    "intro": "Bewertungen von Kunden aus Freelance-Projekten und Empfehlungen von Entwicklern, mit denen ich zusammengearbeitet habe, im englischen Original aus LinkedIn. Dort finden Sie mich unter meinem vollen Namen Seyed Mahdi Hosseini.",
     "linkedinSource": "Empfehlung auf LinkedIn (Original auf Englisch)",
     "ratingsLabel": "Kundenbewertungen",
     "starsLabel": "Bewertet mit 5 von 5",
@@ -305,7 +309,7 @@
   },
   "about": {
     "kicker": "Über mich",
-    "title": "Seit 2021 remote, für Plattformen mit Millionen Nutzern",
+    "title": "Seit 2021 remote, heute an einer Plattform mit über 10 Mio. Nutzern",
     "paragraphs": [
       "Ich bin Matt, Senior Full-Stack Engineer aus Jerewan in Armenien. Seit 2021 arbeite ich remote für Teams in den USA und in Australien, und heute arbeite ich an einer Next.js-Plattform, die mehr als 10 Millionen Menschen nutzen.",
       "Mein Schwerpunkt ist das Frontend, aber ich baue das Ganze: Oberfläche, API, Datenbank, CI-Pipeline und Deployment. Auch kleine Kunden bekommen bei mir dieselben Tests, Security-Header und denselben lesbaren Code wie eine große Plattform.",
@@ -409,7 +413,7 @@
       },
       {
         "q": "Kann ich die Inhalte selbst ändern?",
-        "a": "Ja. Jede Seite kommt mit bearbeitbaren Inhalten oder einem Adminbereich, dazu ein Übergabevideo und eine schriftliche Anleitung. Für Shadii Trading habe ich einen Page Builder mit Drag and Drop gebaut, damit das Team seine Seiten ohne Entwickler pflegen kann."
+        "a": "Ja. Jede Website liefere ich mit bearbeitbaren Inhalten oder einem Adminbereich aus, dazu ein Übergabevideo und eine schriftliche Anleitung. Für Shadii Trading habe ich einen Seitenbaukasten mit Drag-and-drop gebaut, damit das Team seine Seiten ohne Entwickler pflegen kann."
       },
       {
         "q": "Was passiert, wenn nach dem Launch etwas kaputtgeht?",
@@ -424,7 +428,7 @@
   "contact": {
     "kicker": "Kontakt",
     "title": "Lassen Sie uns sprechen",
-    "text": "Erzählen Sie mir, was Sie bauen oder für welche Stelle Sie suchen. Ich antworte persönlich innerhalb eines Werktags, aus Jerewan (UTC+4).",
+    "text": "Erzählen Sie mir, was Sie bauen oder welche Stelle Sie besetzen möchten. Ich antworte persönlich innerhalb eines Werktags, aus Jerewan (UTC+4).",
     "email": "matt.hosseini.dev@gmail.com",
     "form": {
       "name": "Ihr Name",
@@ -461,7 +465,7 @@
     "source": "Quellcode auf GitHub"
   },
   "build": {
-    "caption": "Diese Seite ist genauso entstanden: statisches Next.js, zwei Sprachen, Animationen, die reduzierte Bewegung respektieren, automatisch per CI veröffentlicht.",
+    "caption": "Diese Seite ist genauso entstanden: statisches Next.js, zwei Sprachen, Animationen, die die Systemeinstellung „Bewegung reduzieren“ berücksichtigen, automatisch per CI veröffentlicht.",
     "headline": "Ihr Produkt. Live.",
     "button": "Jetzt starten",
     "log": [

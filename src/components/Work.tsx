@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
 import { Sign } from "./Sign";
 
 export function Work({ t }: { t: Dictionary }) {
   const [open, setOpen] = useState<string | null>(t.work.cases[0]?.slug ?? null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const labels = t.work.labels;
 
   return (
@@ -19,7 +21,7 @@ export function Work({ t }: { t: Dictionary }) {
       </div>
       <ul className="cases" role="list" style={{ listStyle: "none", margin: 0, padding: 0 }}>
         {t.work.cases.map((c) => {
-          const isOpen = open === c.slug;
+          const isOpen = !hydrated || open === c.slug;
           const panelId = `case-${c.slug}`;
           return (
             <li key={c.slug} className="case" data-open={isOpen}>

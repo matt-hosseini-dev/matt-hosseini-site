@@ -62,8 +62,6 @@ export function Hero({ t }: { t: Dictionary }) {
           <div className="hero__reveal">
             <p className="hero__headline">{rich(t.hero.headline)}</p>
             <p className="hero__sub">{t.hero.sub}</p>
-          </div>
-          <div className="hero__meta hero__reveal">
             <div className="hero__actions">
               <a className="btn btn--sign" href="#contact">
                 {t.hero.primaryCta}

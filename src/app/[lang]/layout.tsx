@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: t.meta.description,
     alternates: {
       canonical: `${siteUrl}/${lang}/`,
-      languages: { en: `${siteUrl}/en/`, de: `${siteUrl}/de/`, "x-default": `${siteUrl}/` },
+      languages: { en: `${siteUrl}/en/`, de: `${siteUrl}/de/`, "x-default": `${siteUrl}/en/` },
     },
     openGraph: {
       title: t.meta.ogTitle,
@@ -47,8 +47,11 @@ export default async function LangLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+    <html lang={lang} suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {children}
+      </body>
     </html>
   );
 }
