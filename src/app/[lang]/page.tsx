@@ -24,7 +24,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     url: `${siteUrl}/${lang}/`,
     image: `${siteUrl}/img/matt.jpg`,
     sameAs: ["https://www.linkedin.com/in/matt--dev/", "https://github.com/matt-hosseini-dev"],
-    knowsLanguage: ["en", "de"],
+    knowsLanguage: ["en"],
   };
 
   return (
