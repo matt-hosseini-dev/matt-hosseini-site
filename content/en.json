@@ -20,7 +20,7 @@
   },
   "hero": {
     "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Germany.",
-    "headline": "Websites and web apps, built like a 10M-user platform.",
+    "headline": "Websites and web apps, built like a platform with 10 million+ users.",
     "primaryCta": "Start a project",
     "secondaryCta": "See the work",
     "availability": "Open to senior remote roles and a small number of freelance builds",
@@ -52,7 +52,8 @@
     "lines": [
       "Most websites look fine on launch day.",
       "A year later they're slow, have security gaps, and nobody wants to touch the code.",
-      "I build them to stay fast and secure for years."
+      "I build them to stay fast and secure for years.",
+      "So it keeps up when more customers arrive."
     ]
   },
   "work": {
@@ -432,12 +433,9 @@
       "email": "Your email",
       "type": "What is this about?",
       "typeOptions": [
-        "Hiring for a role",
-        "Free website check",
-        "Blueprint Session",
-        "Launch Sprint (website)",
-        "Product Build (web app)",
-        "Agency partnership",
+        "A job opportunity",
+        "A website or web app",
+        "A free website check",
         "Something else"
       ],
       "message": "Your message (for a website check, include the URL)",
@@ -446,13 +444,16 @@
       "success": "Thanks, your message is on its way. I'll reply within 1 working day.",
       "error": "Something went wrong. Please email me directly at matt.hosseini.dev@gmail.com.",
       "privacy": "Your details are used only to reply to you. No tracking cookies on this site, so no cookie banner.",
-      "successMail": "Your mail app should open with the message filled in. If it doesn't, email me at matt.hosseini.dev@gmail.com."
+      "successMail": "Your email app should now open with your message ready to send. Nothing opened? Copy my address below.",
+      "copy": "Copy email address",
+      "copied": "Copied"
     },
     "resumeCta": "Download resume (PDF)",
     "resumeNote": "In the language of this page. No tracking, no sign-up.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "location": "Based in Germany. Remote or hybrid."
+    "location": "Based in Germany. Remote or hybrid.",
+    "emailCta": "Email me"
   },
   "footer": {
     "rights": "All rights reserved."
@@ -480,8 +481,20 @@
         "score": "98",
         "scoreLabel": "Speed",
         "note": "All tests passing"
+      },
+      {
+        "chip": "Growing",
+        "score": "98",
+        "scoreLabel": "Speed",
+        "note": "Still fast under load"
       }
     ],
-    "caption": "The same website at launch, a year later, and built to last."
+    "caption": "The same website at launch, a year later, built to last, and growing.",
+    "toasts": [
+      "New customer",
+      "New order",
+      "New inquiry"
+    ],
+    "visitors": "Visitors"
   }
 }

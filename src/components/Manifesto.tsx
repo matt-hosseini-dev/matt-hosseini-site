@@ -11,9 +11,10 @@ import { Sign } from "./Sign";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * The story in three sentences, one at a time. The section pins while the visitor scrolls,
+ * The story in four sentences, one at a time. The section pins while the visitor scrolls,
  * and the browser beside it acts out each sentence: a site on launch day, the same site a
- * year later (slow, insecure, broken), and the site built to last.
+ * year later (slow, insecure, broken), the site built to last, and that site growing
+ * (a visitor curve climbs and new customers arrive).
  * Without JS or with reduced motion, all sentences show and the frame shows the last stage.
  */
 export function Manifesto({ t }: { t: Dictionary }) {
@@ -63,11 +64,6 @@ export function Manifesto({ t }: { t: Dictionary }) {
             );
           })}
         </div>
-        <ol className="story__steps" aria-hidden="true">
-          {lines.map((_, i) => (
-            <li key={i} data-i={i} />
-          ))}
-        </ol>
       </div>
 
       <figure className="frame" aria-label={s.caption}>
@@ -101,7 +97,22 @@ export function Manifesto({ t }: { t: Dictionary }) {
           <b className="frame__wire frame__wire--text" />
           <b className="frame__wire frame__wire--text2" />
           <span className="frame__btn">{s.button}</span>
-          <div className="frame__img" />
+          <div className="frame__img">
+            {/* stage 4: a visitor curve climbs over the mountains */}
+            <svg className="frame__chart" viewBox="0 0 100 60" preserveAspectRatio="none">
+              <path className="frame__chart-area" d="M0,56 L14,52 L28,49 L42,41 L56,35 L70,24 L84,17 L100,5 L100,60 L0,60Z" />
+              <path className="frame__chart-line" pathLength="1" d="M0,56 L14,52 L28,49 L42,41 L56,35 L70,24 L84,17 L100,5" />
+            </svg>
+            <span className="frame__chart-label">{s.visitors} ↗</span>
+          </div>
+          <div className="frame__toasts">
+            {s.toasts.map((x, i) => (
+              <span key={x} className="frame__toast" style={{ "--d": i } as React.CSSProperties}>
+                <i />
+                {x}
+              </span>
+            ))}
+          </div>
           <div className="frame__badges">
             {s.stages.map((st, i) => (
               <span key={i} className="frame__badge" data-i={i}>

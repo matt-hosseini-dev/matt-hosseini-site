@@ -20,7 +20,7 @@
   },
   "hero": {
     "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Deutschland.",
-    "headline": "Websites und Web-Apps, gebaut wie eine Plattform mit 10 Mio. Nutzern.",
+    "headline": "Websites und Web-Apps, gebaut wie eine Plattform mit über 10 Millionen Nutzern.",
     "primaryCta": "Projekt anfragen",
     "secondaryCta": "Projekte ansehen",
     "availability": "Offen für Senior-Positionen (remote) und für wenige ausgewählte Freelance-Projekte",
@@ -52,7 +52,8 @@
     "lines": [
       "Am Launch-Tag sehen die meisten Websites gut aus.",
       "Ein Jahr später sind sie langsam, haben Sicherheitslücken, und niemand will den Code mehr anfassen.",
-      "Ich baue sie so, dass sie jahrelang schnell und sicher bleiben."
+      "Ich baue sie so, dass sie jahrelang schnell und sicher bleiben.",
+      "So hält sie mit, wenn mehr Kunden kommen."
     ]
   },
   "work": {
@@ -432,12 +433,9 @@
       "email": "Ihre E-Mail-Adresse",
       "type": "Worum geht es?",
       "typeOptions": [
-        "Offene Stelle",
-        "Kostenloser Website-Check",
-        "Blueprint Session",
-        "Launch Sprint (Website)",
-        "Product Build (Web-App)",
-        "Partnerschaft mit einer Agentur",
+        "Ein Jobangebot",
+        "Eine Website oder Web-App",
+        "Ein kostenloser Website-Check",
         "Etwas anderes"
       ],
       "message": "Ihre Nachricht (für einen Website-Check bitte die URL angeben)",
@@ -446,13 +444,16 @@
       "success": "Danke, Ihre Nachricht ist unterwegs. Ich melde mich innerhalb eines Werktags.",
       "error": "Da ist etwas schiefgelaufen. Schreiben Sie mir bitte direkt an matt.hosseini.dev@gmail.com.",
       "privacy": "Ihre Angaben nutze ich nur, um Ihnen zu antworten. Diese Seite setzt keine Tracking-Cookies, deshalb gibt es auch keinen Cookie-Banner.",
-      "successMail": "Ihr E-Mail-Programm sollte sich mit der fertigen Nachricht öffnen. Falls nicht, schreiben Sie mir an matt.hosseini.dev@gmail.com."
+      "successMail": "Ihr E-Mail-Programm sollte sich jetzt mit Ihrer Nachricht öffnen. Nichts passiert? Kopieren Sie unten meine Adresse.",
+      "copy": "E-Mail-Adresse kopieren",
+      "copied": "Kopiert"
     },
     "resumeCta": "Lebenslauf herunterladen (PDF)",
     "resumeNote": "In der Sprache dieser Seite. Kein Tracking, keine Anmeldung.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "location": "In Deutschland. Remote oder hybrid."
+    "location": "In Deutschland. Remote oder hybrid.",
+    "emailCta": "E-Mail schreiben"
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten."
@@ -480,8 +481,20 @@
         "score": "98",
         "scoreLabel": "Tempo",
         "note": "Alle Tests bestanden"
+      },
+      {
+        "chip": "Wachstum",
+        "score": "98",
+        "scoreLabel": "Tempo",
+        "note": "Auch unter Last schnell"
       }
     ],
-    "caption": "Dieselbe Website zum Launch, ein Jahr später und gebaut für Jahre."
+    "caption": "Dieselbe Website zum Launch, ein Jahr später, gebaut für Jahre und im Wachstum.",
+    "toasts": [
+      "Neuer Kunde",
+      "Neue Bestellung",
+      "Neue Anfrage"
+    ],
+    "visitors": "Besucher"
   }
 }

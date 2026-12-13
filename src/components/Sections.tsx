@@ -6,6 +6,7 @@ import { Sign } from "./Sign";
 import { TechTag } from "./Icon";
 import { Photo } from "./Photo";
 import { ScrollText } from "./ScrollText";
+import { Offers } from "./Offers";
 
 function Head({ id, kicker, title, intro }: { id: string; kicker: string; title: string; intro?: string }) {
   return (
@@ -19,14 +20,18 @@ function Head({ id, kicker, title, intro }: { id: string; kicker: string; title:
   );
 }
 
+const swipePos = (all: { featured?: boolean }[], o: { featured?: boolean }) =>
+  o.featured ? 0 : all.filter((x) => !x.featured).indexOf(o) + 1;
+
 export function Services({ t }: { t: Dictionary }) {
   const s = t.services;
   return (
     <section id="services" className="section" aria-labelledby="services-title">
       <Head id="services-title" kicker={s.kicker} title={s.title} intro={s.intro} />
-      <div className="offers">
+      <Offers count={s.offers.length} label={s.title}>
         {s.offers.map((o) => (
-          <article key={o.name} className="offer" data-featured={o.featured || undefined}>
+          // data-pos is the card's place in the swipe row, where the recommended offer comes first
+          <article key={o.name} className="offer" data-featured={o.featured || undefined} data-pos={swipePos(s.offers, o)}>
             <p className="offer__badge">{o.featured ? <span>{s.labels.recommended}</span> : null}</p>
             <h3 className="offer__name">{o.name}</h3>
             <p className="offer__for">{o.for}</p>
@@ -47,7 +52,7 @@ export function Services({ t }: { t: Dictionary }) {
             </a>
           </article>
         ))}
-      </div>
+      </Offers>
       {s.note ? <p className="services__note">{s.note}</p> : null}
     </section>
   );
@@ -171,7 +176,6 @@ export function Testimonials({ t, lang }: { t: Dictionary; lang: Locale }) {
             </div>
             <p className="person__project">{c.project[lang]}</p>
             {c.quote ? <p className="person__quote">“{c.quote[lang]}”</p> : null}
-            <span className="person__source">{s.clientNote}</span>
           </li>
         ))}
         {recommendations.map((r) => (

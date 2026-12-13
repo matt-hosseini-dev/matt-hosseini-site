@@ -13,19 +13,37 @@ const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
   const c = t.contact;
   const f = c.form;
   const [type, setType] = useState(f.typeOptions[0]);
   const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(c.email);
+      setCopied(true);
+    } catch {
+      window.prompt(c.email, c.email);
+    }
+  };
 
   // Buttons elsewhere on the page ("Book the audit", an offer CTA) preselect the topic.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-offer], a[data-intent]");
       if (!a) return;
-      if (a.dataset.intent === "audit") setType(f.typeOptions[1] ?? f.typeOptions[0]);
-      else if (a.dataset.offer) setType(f.typeOptions[0]);
+      // options: 0 job, 1 website or web app, 2 free website check, 3 something else
+      if (a.dataset.intent === "audit") setType(f.typeOptions[2] ?? f.typeOptions[0]);
+      else if (a.dataset.offer) setType(f.typeOptions[1] ?? f.typeOptions[0]);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -70,10 +88,11 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
             {c.title}
           </h2>
           <p className="contact__text">{c.text}</p>
-          <a className="contact__email" href={`mailto:${c.email}`}>
-            {c.email}
-          </a>
           <div className="contact__links">
+            <a className="btn btn--sign btn--social contact__mail" href={`mailto:${c.email}`}>
+              <MailIcon />
+              <span>{c.emailCta}</span>
+            </a>
             <a className="btn btn--line btn--social" href="https://www.linkedin.com/in/matt--dev/" rel="me noopener" target="_blank">
               <Glyph icon={socialIcons.linkedin} />
               <span>{c.linkedin}</span>
@@ -129,6 +148,11 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
           <p className="form__status" role="status" aria-live="polite">
             {status === "sent" ? (endpoint ? f.success : f.successMail) : status === "error" ? f.error : ""}
           </p>
+          {(status === "sent" && !endpoint) || status === "error" ? (
+            <button type="button" className="form__copy" onClick={copy}>
+              {copied ? f.copied : `${f.copy}: ${c.email}`}
+            </button>
+          ) : null}
           <p className="form__privacy">{f.privacy}</p>
         </form>
       </div>

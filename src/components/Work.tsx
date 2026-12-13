@@ -5,6 +5,20 @@ import type { Dictionary } from "@/lib/i18n";
 import { Sign } from "./Sign";
 import { TechTag } from "./Icon";
 
+/** A small icon for the headline number: a falling trend for reductions, a rising one for gains, stacked layers for counts. */
+function MetricIcon({ value }: { value: string }) {
+  const d = /^[-−]/.test(value)
+    ? "M3 7l6 6 4-4 8 8M15 17h6v-6"
+    : value.includes("%")
+      ? "M3 17l6-6 4 4 8-8M15 7h6v6"
+      : "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5";
+  return (
+    <svg className="case__metric-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function Work({ t }: { t: Dictionary }) {
   const [open, setOpen] = useState<string | null>(t.work.cases[0]?.slug ?? null);
   const [hydrated, setHydrated] = useState(false);
@@ -65,8 +79,11 @@ export function Work({ t }: { t: Dictionary }) {
                     </div>
                     {c.metric?.value ? (
                       <p className="case__metric">
-                        <strong>{c.metric.value}</strong>
-                        {c.metric.label}
+                        <MetricIcon value={c.metric.value} />
+                        <span>
+                          <strong>{c.metric.value}</strong>
+                          {c.metric.label}
+                        </span>
                       </p>
                     ) : (
                       <span />

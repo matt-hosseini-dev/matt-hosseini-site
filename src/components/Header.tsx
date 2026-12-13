@@ -67,9 +67,14 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
         className="menu-toggle"
         aria-expanded={open}
         aria-controls="site-nav"
+        aria-label={open ? t.nav.close : t.nav.menu}
         onClick={() => setOpen((v) => !v)}
       >
-        <span aria-hidden="true">{open ? "✕" : "☰"}</span> <span>{open ? t.nav.close : t.nav.menu}</span>
+        <span className="menu-toggle__bars" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
       </button>
       <nav id="site-nav" className="header__nav" data-open={open} aria-label={t.nav.label} onBlur={onNavBlur}>
         {links.map(([href, label]) => (
@@ -79,10 +84,12 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
         ))}
         <span className="lang" role="group" aria-label={t.nav.langSwitch}>
           <a href={`${basePath}/en/`} hrefLang="en" lang="en" aria-label="English" aria-current={lang === "en"} onClick={() => remember("en")}>
-            EN
+            <span className="lang__code">EN</span>
+            <span className="lang__name">English</span>
           </a>
           <a href={`${basePath}/de/`} hrefLang="de" lang="de" aria-label="Deutsch" aria-current={lang === "de"} onClick={() => remember("de")}>
-            DE
+            <span className="lang__code">DE</span>
+            <span className="lang__name">Deutsch</span>
           </a>
         </span>
         <a className="btn btn--sign" href={asset(resumeFiles[lang])} download hrefLang={lang}>
