@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "title": "Matt Hosseini | Senior Full-Stack Engineer für Websites und Webprodukte",
+    "description": "Senior Full-Stack Engineer aus Jerewan. Ich baue Websites und Webprodukte, die im Betrieb halten, mit derselben Sicherheit, denselben Tests und derselben CI wie auf einer Plattform mit über 10 Mio. Nutzern. Auf Deutsch und Englisch.",
+    "ogTitle": "Sie sehen gerade den Beweis. Matt Hosseini, Senior Full-Stack Engineer"
+  },
+  "nav": {
+    "work": "Projekte",
+    "services": "Leistungen",
+    "about": "Über mich",
+    "testimonials": "Referenzen",
+    "contact": "Kontakt",
+    "resume": "Lebenslauf (PDF)",
+    "langSwitch": "English",
+    "skip": "Zum Inhalt springen"
+  },
+  "hero": {
+    "eyebrow": "Matt Hosseini. Senior Full-Stack Engineer. Jerewan, remote.",
+    "headline": "Sie sehen gerade den Beweis.",
+    "sub": "Ich arbeite an einer Webplattform mit über 10 Mio. Nutzern und baue Websites und Web-Apps für Unternehmen. Vom ersten Entwurf bis zum sicheren Launch mache ich alles selbst.",
+    "primaryCta": "Projekt anfragen",
+    "secondaryCta": "Projekte ansehen",
+    "availability": "Offen für Senior-Positionen (remote) und für wenige ausgewählte Freelance-Projekte",
+    "scrollHint": "Einfach scrollen. Die Seite bewegt sich mit."
+  },
+  "proof": {
+    "label": "Zahlen aus echten Projekten",
+    "items": [
+      {
+        "value": "10M+",
+        "label": "Menschen nutzen die Plattform, an der ich heute arbeite"
+      },
+      {
+        "value": "110+",
+        "label": "Länder, in denen diese Plattform genutzt wird"
+      },
+      {
+        "value": "50%",
+        "label": "weniger doppelte API-Anfragen nach einem Fix beim Datenladen"
+      },
+      {
+        "value": "7+",
+        "label": "Jahre Webentwicklung für den Produktivbetrieb"
+      }
+    ]
+  },
+  "manifesto": {
+    "kicker": "Kurz gesagt",
+    "lines": [
+      "Am Launch-Tag sehen die meisten Websites gut aus.",
+      "Ein Jahr später sind sie langsam, haben Sicherheitslücken oder niemand will den Code mehr anfassen.",
+      "Ich baue alles selbst: Design, Frontend, Backend und Deployment.",
+      "Dabei nutze ich dieselben Tests, Sicherheitsprüfungen und dieselbe CI wie auf einer Plattform mit über 10 Mio. Nutzern.",
+      "Deshalb läuft die Seite auch lange nach dem Launch noch."
+    ]
+  },
+  "work": {
+    "kicker": "Ausgewählte Projekte",
+    "title": "Fertige Produkte und ihre Zahlen",
+    "intro": "Sechs Projekte: Produkte mit Millionen von Nutzern und eine komplette Plattform, die ich für einen Kunden gebaut habe. Zu jedem Projekt: das Problem, meine Arbeit und was sich verändert hat.",
+    "cases": [
+      {
+        "slug": "reolink",
+        "client": "Reolink",
+        "role": "Full-Stack Engineer",
+        "period": "seit 2025",
+        "location": "Remote, Team in den USA",
+        "tag": "Plattform mit großer Reichweite",
+        "problem": "Eine Next.js-Plattform mit über 10 Mio. Nutzern brauchte einen sichereren Login, ohne dass Support- und Verifizierungskosten steigen.",
+        "did": "Den Login auf 5 MFA-Methoden erweitert, darunter Passkeys und TOTP, auf Basis von Ory Kratos. Nonce-basierte CSP, HSTS und Rate Limiting mit Redis eingeführt. Die Hydration von React Query korrigiert, damit Seiten keine Daten mehr nachladen, die der Server schon geliefert hat. Ausgeliefert über GitLab CI, Helm und GKE, abgesichert mit Playwright-Tests.",
+        "result": "40% geringere Verifizierungskosten. 50% weniger doppelte API-Anfragen. Ein sichererer Login für Nutzer in über 110 Ländern.",
+        "stack": [
+          "Next.js",
+          "Turborepo",
+          "TypeScript",
+          "Ory Kratos",
+          "Redis",
+          "React Query",
+          "Playwright",
+          "GKE"
+        ],
+        "metric": {
+          "value": "-40%",
+          "label": "Verifizierungskosten"
+        }
+      },
+      {
+        "slug": "jamloop",
+        "client": "JamLoop",
+        "role": "Full-Stack Engineer",
+        "period": "2024 bis 2025",
+        "location": "Remote, Team in Kalifornien",
+        "tag": "Mandantenfähiges SaaS",
+        "problem": "Eine AdTech-SaaS-Plattform für viele Kundenorganisationen hatte eine anfällige, selbst gebaute Authentifizierung und häufig fehlschlagende Anfragen.",
+        "did": "Organisationen und Login auf Clerk umgestellt und damit rund 90% des eigenen Auth-Codes entfernt. Das Frontend mit dem Next.js App Router gebaut: 28 Routenmodule, über 250 Komponenten und ein typisierter Client für 135 REST-Endpunkte mit automatischen Wiederholungen. Dazu ein Qualitäts-Gate in der CI.",
+        "result": "30% weniger fehlgeschlagene Anfragen. 30% weniger Bugs im Produktivbetrieb. Deutlich weniger Auth-Code, der gepflegt werden muss.",
+        "stack": [
+          "Next.js App Router",
+          "TypeScript",
+          "Clerk",
+          "REST",
+          "CI"
+        ],
+        "metric": {
+          "value": "135",
+          "label": "REST-Endpunkte hinter einem typisierten Client"
+        }
+      },
+      {
+        "slug": "shop-ware",
+        "client": "Shop-Ware",
+        "role": "Full-Stack Engineer",
+        "period": "2022 bis 2024",
+        "location": "Remote, Team in San Francisco",
+        "tag": "Migration eines Altsystems",
+        "problem": "Eine Backbone.js-App bremste jedes neue Feature aus und lud für die Werkstätten langsam.",
+        "did": "Die App Schritt für Schritt auf React Micro-Frontends migriert und migrierte Abläufe über Feature Flags freigegeben. Echtzeit-Zusammenarbeit an Werkstattaufträgen mit Pusher und Stream Chat gebaut. Ein Designsystem in Storybook aufgesetzt und 3 Entwickler betreut.",
+        "result": "Erster Seitenaufbau 20% schneller. UI-Features 25% schneller ausgeliefert. CI-Kosten 20% niedriger.",
+        "stack": [
+          "React",
+          "Micro-frontends",
+          "Backbone.js",
+          "Pusher",
+          "Stream Chat",
+          "Storybook"
+        ],
+        "metric": {
+          "value": "20%",
+          "label": "schnellerer erster Seitenaufbau"
+        }
+      },
+      {
+        "slug": "coffee",
+        "client": "Coffee",
+        "role": "Frontend Engineer",
+        "period": "2021 bis 2022",
+        "location": "Remote, Team in Perth",
+        "tag": "App für Zusammenarbeit in Echtzeit",
+        "problem": "Ein Tool für Teamarbeit brauchte einen gemeinsamen Desktop- und Web-Client für Live-Meetings, Chat, Aufgaben und Terminplanung.",
+        "did": "Den Client mit React, TypeScript und Electron gebaut, mit WebSockets und React Query. Ein Designsystem in Storybook erstellt, das in über 50 Modulen genutzt wird. Jest, Cypress und Sentry eingeführt, damit Fehler auffallen, bevor Nutzer sie bemerken.",
+        "result": "30% weniger Bugs im Produktivbetrieb. Eine einheitliche Oberfläche über mehr als 50 Module.",
+        "stack": [
+          "React",
+          "TypeScript",
+          "Electron",
+          "WebSockets",
+          "React Query",
+          "Storybook",
+          "Cypress"
+        ],
+        "metric": {
+          "value": "-30%",
+          "label": "Bugs im Produktivbetrieb"
+        }
+      },
+      {
+        "slug": "shadii-trading",
+        "client": "Shadii Trading",
+        "role": "Freelance-Projekt",
+        "period": "2026",
+        "location": "Remote, Kundenprojekt",
+        "tag": "Komplette Plattform aus einer Hand",
+        "problem": "Ein Trading-Coach brauchte eine vollständige Plattform mit Rechts-nach-links-Layout (RTL): bezahlte Mitgliedschaften, Support und Seiten, die das Team ohne Entwickler bearbeiten kann.",
+        "did": "Alles selbst entworfen und gebaut: Backend in Go mit Gin, PostgreSQL, Redis und MinIO, ein serverseitig gerendertes Frontend mit Nuxt, VIP-Abos, ein Ticketsystem, ein Adminbereich, ein Page Builder mit Drag and Drop und Trading-Widgets. Deployment mit Docker und Nginx.",
+        "result": "Backend, Frontend, Adminbereich und Deployment mit Docker aus einer Hand. Mit dem Page Builder pflegt das Team seine Seiten ohne Entwickler.",
+        "stack": [
+          "Go",
+          "Gin",
+          "PostgreSQL",
+          "Redis",
+          "MinIO",
+          "Nuxt",
+          "Docker",
+          "Nginx"
+        ],
+        "metric": {
+          "value": "",
+          "label": ""
+        }
+      },
+      {
+        "slug": "i-read",
+        "client": "I Read",
+        "role": "Eigenes Projekt, Full-Stack",
+        "period": "2023 bis 2024",
+        "location": "Open Source",
+        "tag": "Öffentlicher Code zum Nachlesen",
+        "problem": "Eine App zum täglichen Lesen brauchte persönliche Lesepläne, Audio und eine Adminansicht, ohne dass Daten jemals nur halb gespeichert werden.",
+        "did": "Einen Workspace mit vier Apps gebaut: REST-API mit NestJS, PWA mit Next.js, Admin-Dashboard mit React Admin und ein Audio-Service. Das Datenmodell liegt in PostgreSQL mit TypeORM. Jeder Nutzer wird samt Leseplan in einer einzigen Transaktion angelegt, sodass ein fehlgeschlagener Schreibvorgang nichts Halbfertiges hinterlässt.",
+        "result": "Ein fertiges Produkt mit öffentlichem Quellcode. Sie können meine Arbeit Zeile für Zeile prüfen.",
+        "stack": [
+          "NestJS",
+          "PostgreSQL",
+          "TypeORM",
+          "Next.js PWA",
+          "React Admin",
+          "JWT"
+        ],
+        "metric": {
+          "value": "4",
+          "label": "Apps in einem Workspace"
+        }
+      }
+    ],
+    "labels": {
+      "problem": "Das Problem",
+      "did": "Was ich gemacht habe",
+      "result": "Was sich geändert hat",
+      "stack": "Eingesetzte Werkzeuge"
+    }
+  },
+  "services": {
+    "kicker": "Leistungen",
+    "title": "Drei Wege der Zusammenarbeit",
+    "intro": "Jedes Projekt hat einen festen Umfang, Sie sehen jede Woche eine Live-Vorschau, und der Code gehört Ihnen vom ersten Tag an. Wenn Sie möchten, starten wir mit einer kleinen Blueprint Session, bevor Sie sich für ein ganzes Projekt entscheiden.",
+    "offers": [
+      {
+        "name": "Blueprint Session",
+        "for": "Für Gründer, die das Problem kennen, aber noch keinen Plan haben.",
+        "promise": "Sie bekommen einen schriftlichen Plan und ein Festpreisangebot, bevor eine Zeile Code entsteht.",
+        "includes": [
+          "1 bis 2 Arbeitstermine zu Ihren Zielen, Nutzern und Rahmenbedingungen",
+          "Schriftlicher Projektumfang mit Meilensteinen",
+          "Empfehlung für Architektur und Hosting",
+          "Festpreisangebot für die Umsetzung"
+        ],
+        "timeline": "Etwa 1 Woche",
+        "guarantee": "Wenn wir danach zusammenarbeiten, wird die Gebühr für die Session voll angerechnet.",
+        "cta": "Blueprint Session buchen"
+      },
+      {
+        "name": "Launch Sprint",
+        "for": "Für Unternehmen, die eine schnelle, zweisprachige Website brauchen, die Kunden bringt.",
+        "promise": "Eine schnelle, animierte Website auf Deutsch und Englisch, live und sicher, die Sie selbst pflegen können.",
+        "includes": [
+          "Eigenes Design und handgebaute Animationen",
+          "Deutsch und Englisch, je nach Standort der Besucher",
+          "Inhalte, die Sie selbst ändern, ohne auf einen Entwickler zu warten",
+          "SEO-Grundlagen und Security-Header",
+          "Übergabevideo und schriftliche Anleitung"
+        ],
+        "timeline": "3 bis 4 Wochen",
+        "guarantee": "Sie nehmen jeden Meilenstein ab, bevor Sie den nächsten bezahlen. Entspricht etwas nicht dem vereinbarten Umfang, bessere ich kostenlos nach.",
+        "cta": "Launch Sprint starten"
+      },
+      {
+        "name": "Product Build",
+        "for": "Für Gründer, die ein echtes Produkt brauchen: Nutzerkonten, Zahlungen, Adminbereich.",
+        "promise": "Ein funktionierendes Webprodukt mit denselben Tests, derselben CI und derselben Sicherheit wie bei über 10 Mio. Nutzern.",
+        "includes": [
+          "Frontend, Backend und Datenbank aus einer Hand",
+          "Nutzerkonten, Abos und Adminbereich",
+          "Automatisierte Tests und CI vor jedem Deployment",
+          "Deployment mit Docker und Dokumentation",
+          "30 Tage Fehlerbehebung nach dem Launch"
+        ],
+        "timeline": "In Meilensteinen, geplant in Ihrer Blueprint Session",
+        "guarantee": "Code, Domain und alle Zugänge gehören Ihnen vom ersten Tag an.",
+        "cta": "Product Build planen"
+      }
+    ],
+    "note": "Sie suchen Verstärkung fürs Team? Ich bin offen für Senior-Positionen (remote) und für einen Umzug nach Deutschland. Sie führen eine Agentur? Wenn Ihr Team ausgelastet ist, übernehme ich Next.js-Projekte als White Label.",
+    "labels": {
+      "timeline": "Zeitrahmen",
+      "guarantee": "Ihre Absicherung"
+    }
+  },
+  "process": {
+    "kicker": "Ablauf",
+    "title": "Was passiert, nachdem Sie mir schreiben",
+    "steps": [
+      {
+        "title": "Blueprint",
+        "text": "Ein kurzes Gespräch, danach ein schriftlicher Plan mit Meilensteinen und Festpreis. Code gibt es erst, wenn Sie zustimmen."
+      },
+      {
+        "title": "Umsetzung",
+        "text": "Ich arbeite in kleinen Schritten. Jede Woche bekommen Sie einen Link zur Live-Vorschau und sehen echten Fortschritt."
+      },
+      {
+        "title": "Launch",
+        "text": "Vor jedem Deployment laufen Tests und CI. Vor dem Go-live prüfe ich Security-Header, Ladezeit und beide Sprachen."
+      },
+      {
+        "title": "Betreuung",
+        "text": "Ein Übergabevideo, eine schriftliche Anleitung und 30 Tage Fehlerbehebung. Nach dem Launch stehen Sie nicht allein da."
+      }
+    ]
+  },
+  "leadMagnet": {
+    "kicker": "Kostenlos, ohne Telefonat",
+    "title": "Verliert Ihre Website Kunden?",
+    "text": "Schicken Sie mir Ihre URL. Innerhalb von 3 Werktagen bekommen Sie ein kurzes Video und eine Zusammenfassung auf einer Seite zu Ladezeit, mobiler Darstellung, Security-Headern und SEO-Grundlagen, dazu die 3 wichtigsten Verbesserungen. Die können Sie an jeden Entwickler weitergeben.",
+    "cta": "Kostenlosen Website-Check anfordern",
+    "fineprint": "Auf Deutsch oder Englisch. Kein Verkaufsgespräch, kein Newsletter, außer Sie wünschen sich einen."
+  },
+  "testimonials": {
+    "kicker": "Referenzen",
+    "title": "Was Kollegen und Kunden sagen",
+    "intro": "Empfehlungen von Entwicklern, mit denen ich gearbeitet habe, im englischen Original von LinkedIn, dazu Bewertungen von Kunden aus Freelance-Projekten.",
+    "linkedinSource": "Empfehlung auf LinkedIn (Original auf Englisch)",
+    "ratingsLabel": "Kundenbewertungen",
+    "starsLabel": "Bewertet mit 5 von 5",
+    "clientNote": "Kundenbewertung, 5 von 5"
+  },
+  "about": {
+    "kicker": "Über mich",
+    "title": "Seit 2021 remote, für Plattformen mit Millionen Nutzern",
+    "paragraphs": [
+      "Ich bin Matt, Senior Full-Stack Engineer aus Jerewan in Armenien. Seit 2021 arbeite ich remote für Teams in den USA und in Australien, und heute arbeite ich an einer Next.js-Plattform, die mehr als 10 Millionen Menschen nutzen.",
+      "Mein Schwerpunkt ist das Frontend, aber ich baue das Ganze: Oberfläche, API, Datenbank, CI-Pipeline und Deployment. Auch kleine Kunden bekommen bei mir dieselben Tests, Security-Header und denselben lesbaren Code wie eine große Plattform.",
+      "Jerewan ist Berlin je nach Sommer- oder Winterzeit 2 bis 3 Stunden voraus. Ein Stand-up um 9 Uhr in Berlin ist bei mir später Vormittag oder Mittag. Für das richtige Team ziehe ich auch nach München.",
+      "Die Wanderroute am Rand dieser Seite verrät, wo ich bin, wenn ich nicht am Rechner sitze: draußen in den Bergen.",
+      "Ich bin nicht der Richtige, wenn Sie bis morgen ein Theme angepasst haben wollen oder das günstigste Angebot suchen. Ich bin der Richtige, wenn etwas sauber gebaut werden soll und dann einfach läuft."
+    ],
+    "facts": [
+      {
+        "label": "Erfahrung",
+        "value": "Über 7 Jahre"
+      },
+      {
+        "label": "Standort",
+        "value": "Jerewan, Armenien (UTC+4)"
+      },
+      {
+        "label": "Arbeitsmodell",
+        "value": "Remote oder hybrid, Umzug nach München möglich"
+      },
+      {
+        "label": "Sprachen",
+        "value": "Englisch, Lebenslauf auch auf Deutsch"
+      },
+      {
+        "label": "Ausbildung",
+        "value": "B.Sc. Technische Informatik, Razi University"
+      }
+    ],
+    "photoAlt": "Porträt von Matt Hosseini"
+  },
+  "skills": {
+    "kicker": "Werkzeuge",
+    "title": "Tools aus meinen Projekten",
+    "groups": [
+      {
+        "name": "Frontend",
+        "items": [
+          "React",
+          "Next.js (App Router, SSR, SSG)",
+          "TypeScript",
+          "Nuxt",
+          "Tailwind CSS",
+          "React Query",
+          "Storybook",
+          "Electron"
+        ]
+      },
+      {
+        "name": "Backend und Daten",
+        "items": [
+          "Node.js",
+          "NestJS",
+          "Go",
+          "PostgreSQL",
+          "Redis",
+          "REST APIs",
+          "WebSockets"
+        ]
+      },
+      {
+        "name": "Sicherheit und Qualität",
+        "items": [
+          "Passkeys und TOTP mit Ory Kratos",
+          "CSP- und HSTS-Header",
+          "Rate Limiting",
+          "Playwright",
+          "Vitest",
+          "Cypress"
+        ]
+      },
+      {
+        "name": "Auslieferung",
+        "items": [
+          "Docker",
+          "Kubernetes (GKE)",
+          "Helm",
+          "AWS",
+          "GitLab CI",
+          "GitHub Actions",
+          "KI-Coding-Agents mit Tests und Review"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "kicker": "Fragen",
+    "title": "Bevor Sie fragen",
+    "items": [
+      {
+        "q": "Sie sitzen in Armenien. Wie klappt das mit einem Team in Deutschland?",
+        "a": "Jerewan ist Berlin je nach Sommer- oder Winterzeit 2 bis 3 Stunden voraus, wir teilen also den Großteil des europäischen Arbeitstags. Seit 2021 arbeite ich remote für Teams in den USA und Australien. Ein Umzug nach München ist für mich ebenfalls eine Option."
+      },
+      {
+        "q": "Gibt es Ihren Lebenslauf auf Deutsch?",
+        "a": "Ja. Über den Button „Lebenslauf“ bekommen Sie das PDF in der Sprache, in der Sie gerade lesen. Im Kontaktbereich finden Sie beide Versionen, Deutsch und Englisch."
+      },
+      {
+        "q": "Was kostet eine Website?",
+        "a": "Das hängt vom Umfang ab, deshalb gibt es bei mir keine Preisliste. Starten Sie mit einer Blueprint Session: Sie bekommen einen schriftlichen Projektumfang und einen Festpreis, und die Gebühr wird auf das Projekt angerechnet."
+      },
+      {
+        "q": "Kann ich die Inhalte selbst ändern?",
+        "a": "Ja. Jede Seite kommt mit bearbeitbaren Inhalten oder einem Adminbereich, dazu ein Übergabevideo und eine schriftliche Anleitung. Für Shadii Trading habe ich einen Page Builder mit Drag and Drop gebaut, damit das Team seine Seiten ohne Entwickler pflegen kann."
+      },
+      {
+        "q": "Was passiert, wenn nach dem Launch etwas kaputtgeht?",
+        "a": "Vor jedem Deployment laufen automatisierte Tests und CI, die meisten Probleme erreichen Ihre Nutzer also gar nicht erst. Nach dem Launch gibt es 30 Tage Fehlerbehebung, und weil der Code Ihnen gehört, kann ihn später jeder Entwickler übernehmen."
+      },
+      {
+        "q": "Nutzen Sie KI zum Programmieren?",
+        "a": "Ja, als Werkzeug. Coding-Agents machen mich schneller, aber jede Änderung geht durch Tests und mein eigenes Review, bevor sie live geht. Was gebaut wird und ob es funktioniert, entscheide und prüfe weiterhin ich."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Kontakt",
+    "title": "Lassen Sie uns sprechen",
+    "text": "Erzählen Sie mir, was Sie bauen oder für welche Stelle Sie suchen. Ich antworte persönlich innerhalb eines Werktags, aus Jerewan (UTC+4).",
+    "email": "matt.hosseini.dev@gmail.com",
+    "form": {
+      "name": "Ihr Name",
+      "email": "Ihre E-Mail-Adresse",
+      "type": "Worum geht es?",
+      "typeOptions": [
+        "Offene Stelle",
+        "Kostenloser Website-Check",
+        "Blueprint Session",
+        "Launch Sprint (Website)",
+        "Product Build (Web-App)",
+        "Partnerschaft mit einer Agentur",
+        "Etwas anderes"
+      ],
+      "message": "Ihre Nachricht (für einen Website-Check bitte die URL angeben)",
+      "send": "Nachricht senden",
+      "sending": "Wird gesendet...",
+      "success": "Danke, Ihre Nachricht ist unterwegs. Ich melde mich innerhalb eines Werktags.",
+      "error": "Da ist etwas schiefgelaufen. Schreiben Sie mir bitte direkt an matt.hosseini.dev@gmail.com.",
+      "privacy": "Ihre Angaben nutze ich nur, um Ihnen zu antworten. Diese Seite setzt keine Tracking-Cookies, deshalb gibt es auch keinen Cookie-Banner.",
+      "successMail": "Ihr E-Mail-Programm sollte sich mit der fertigen Nachricht öffnen. Falls nicht, schreiben Sie mir an matt.hosseini.dev@gmail.com."
+    },
+    "resumeCta": "Lebenslauf herunterladen (PDF)",
+    "resumeNote": "Auf Deutsch und Englisch. Kein Tracking, keine Anmeldung.",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "location": "Jerewan, Armenien. Remote, offen für München.",
+    "resumeOther": "Englische Version (PDF)"
+  },
+  "footer": {
+    "line": "Gebaut mit Next.js und GSAP. Der Quellcode ist öffentlich, schauen Sie ihn sich gern an, bevor Sie mich beauftragen.",
+    "rights": "Alle Rechte vorbehalten.",
+    "backToTop": "Nach oben",
+    "source": "Quellcode auf GitHub"
+  },
+  "build": {
+    "caption": "Diese Seite ist genauso entstanden: statisches Next.js, zwei Sprachen, Animationen, die reduzierte Bewegung respektieren, automatisch per CI veröffentlicht.",
+    "headline": "Ihr Produkt. Live.",
+    "button": "Jetzt starten",
+    "log": [
+      "$ pnpm build",
+      "✓ Kompiliert",
+      "✓ Seiten erzeugt: en, de",
+      "✓ Statische Seite exportiert",
+      "→ Veröffentlicht per GitHub Actions"
+    ]
+  }
+}
