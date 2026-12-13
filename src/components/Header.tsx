@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { asset, basePath, resumeFiles } from "@/lib/paths";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
   const [open, setOpen] = useState(false);
@@ -24,19 +25,46 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
       setOpen(false);
   };
 
-  // Scrolling down tucks the header away; any scroll up brings it back.
+  // Scrolling down tucks the header away; a deliberate scroll up brings it back. Small jitter
+  // and the jumps the page makes while it re-measures itself (ScrollTrigger refresh) are ignored.
   useEffect(() => {
     let last = window.scrollY;
+    let dir = 0;
+    let travel = 0;
+    let measuring = false;
+    const startMeasure = () => (measuring = true);
+    // let the scroll events a refresh fires settle before trusting direction again
+    const endMeasure = () => requestAnimationFrame(() => (measuring = false));
+    ScrollTrigger.addEventListener("refreshInit", startMeasure);
+    ScrollTrigger.addEventListener("refresh", endMeasure);
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 24);
-      if (Math.abs(y - last) < 6) return;
-      setHidden(y > last && y > 120);
+      const d = y - last;
       last = y;
+      setScrolled(y > 24);
+      if (measuring || Math.abs(d) > 600) return;
+      if (y < 120) {
+        travel = 0;
+        setHidden(false);
+        return;
+      }
+      const nd = Math.sign(d);
+      if (!nd) return;
+      if (nd !== dir) {
+        dir = nd;
+        travel = 0;
+      }
+      travel += Math.abs(d);
+      if (dir > 0 && travel > 8) setHidden(true);
+      else if (dir < 0 && travel > 48) setHidden(false);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      ScrollTrigger.removeEventListener("refreshInit", startMeasure);
+      ScrollTrigger.removeEventListener("refresh", endMeasure);
+    };
   }, []);
 
   useEffect(() => {
@@ -91,7 +119,7 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
         className="header"
         data-scrolled={scrolled}
         data-hidden={hidden && !open}
-        onFocusCapture={() => setHidden(false)}
+        onFocusCapture={(e) => (e.target as HTMLElement).matches(":focus-visible") && setHidden(false)}
       >
         <a className="header__brand" href={`${basePath}/${lang}/`}>
           Matt Hosseini

@@ -270,10 +270,15 @@ p {
 .header[data-hidden="true"] {
   transform: translateY(-110%);
 }
+/* frosted glass: strong blur and a light tint, so page text behind never competes with the header */
 .header[data-scrolled="true"] {
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--paper) 60%, transparent) inset,
+    0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--ink) 35%, transparent);
 }
 .header__brand {
   font: 800 1.125rem / 1 var(--font-display);
