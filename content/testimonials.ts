@@ -1,7 +1,7 @@
 /**
  * Testimonials.
  *
- * `recommendations` are real, public LinkedIn recommendations, quoted word for word (excerpts; […] marks a cut), except that the
+ * `recommendations` are real, public LinkedIn recommendations, quoted word for word (excerpts, joined without a cut mark), except that the
  * name the writer used is replaced with "Matt", the name Matt goes by now
  * (source: LinkedIn data export, Recommendations_Received.csv). Do not edit the quotes.
  *
@@ -40,15 +40,16 @@ export const recommendations: Recommendation[] = [
   {
     name: "Hamed Shaabani",
     title: "Frontend Developer",
-    company: "Self-employed",
+    company: "",
     relation: "Colleague",
     quote:
-      "Matt is a true master in coding, known for crafting clean, efficient code and delivering user-focused solutions. […] His expertise and mentorship have been invaluable, making him an exceptional developer and leader.",
+      "Matt is a true master in coding, known for crafting clean, efficient code and delivering user-focused solutions. His expertise and mentorship have been invaluable, making him an exceptional developer and leader.",
   },
 ];
 
 export type ClientRating = {
   name: string;
+  role: string;
   company: string;
   project: { en: string; de: string };
   rating: 5;
@@ -59,6 +60,7 @@ export type ClientRating = {
 export const clientRatings: ClientRating[] = [
   {
     name: "Mike Hosseini",
+    role: "Founder",
     company: "Coffee",
     project: {
       en: "Collaboration app: live meetings, chat, tasks and scheduling (React, TypeScript, Electron)",
@@ -69,6 +71,7 @@ export const clientRatings: ClientRating[] = [
   },
   {
     name: "Shadi Farahani",
+    role: "Founder",
     company: "Shadii Trading",
     project: {
       en: "Trading education platform: VIP subscriptions, ticketing, admin panel and a page builder (Go, Nuxt)",

@@ -109,7 +109,6 @@ export function Contact({ t, lang }: { t: Dictionary; lang: Locale }) {
                 <span>{c.resumeCta}</span>
               </a>
             </div>
-            <p>{c.location}</p>
           </div>
         </div>
 

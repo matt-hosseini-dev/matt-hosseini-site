@@ -360,6 +360,34 @@ p {
 .lang__name {
   display: none;
 }
+/* resume download buttons: a lift with the hard shadow used across the site, and the arrow drops */
+.btn--download::before {
+  display: none;
+}
+.btn--download {
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .btn.btn--download:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn--download:hover > svg {
+    animation: drop 0.7s var(--ease-out) infinite alternate;
+  }
+}
+@keyframes drop {
+  to {
+    transform: translateY(3px);
+  }
+}
+.menu-backdrop {
+  display: none;
+}
 .menu-toggle,
 .header__cv {
   display: none;
@@ -483,7 +511,7 @@ p {
     color: var(--paper);
   }
   .js .header__nav .lang a[aria-current="true"] {
-    background: var(--sign);
+    background: var(--paper);
     color: var(--ink);
   }
   .js .header__nav .lang__code {
@@ -494,9 +522,31 @@ p {
   .js .header__nav .lang__name {
     display: inline;
   }
+  /* the header already has the CV button, so the menu leaves it out */
   .js .header__nav .btn {
-    justify-content: center;
-    margin-top: 0.25rem;
+    display: none;
+  }
+  .js .header__nav .lang {
+    margin-bottom: 0.25rem;
+  }
+  /* frosted glass over the page while the menu is open */
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: color-mix(in srgb, var(--ink) 22%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+    backdrop-filter: blur(10px) saturate(1.1);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+  .menu-backdrop[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
@@ -1397,13 +1447,31 @@ p {
 }
 
 /* Testimonials ------------------------------------------------------------------ */
+.people-row {
+  display: flex;
+  column-gap: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-right: calc(-1 * var(--pad));
+  padding: 0.75rem 0 1.25rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 4rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 4rem), transparent);
+}
+.people-row::-webkit-scrollbar {
+  display: none;
+}
 .people {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  padding: 0 0 0 1.25rem;
+  display: flex;
+  align-items: flex-start;
   gap: 1.25rem;
+  flex: none;
+}
+.people > .person {
+  flex: 0 0 min(24rem, 80vw);
 }
 .person {
   display: flex;
@@ -1420,7 +1488,7 @@ p {
 }
 @media (hover: hover) {
   .person:hover {
-    transform: translateY(-6px) rotate(-0.4deg);
+    transform: translateY(-4px);
     border-color: var(--sign);
     background: color-mix(in srgb, var(--paper) 8%, transparent);
   }
