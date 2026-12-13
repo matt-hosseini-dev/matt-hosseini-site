@@ -6,7 +6,7 @@ export function asset(path: string): string {
 }
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://matt-hosseini-dev.github.io/matt-hosseini-site";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://madmatt.dev";
 
 export const resumeFiles = {
   en: "/resume/Matt-Hosseini-Resume-EN.pdf",
