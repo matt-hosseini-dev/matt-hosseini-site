@@ -51,6 +51,11 @@ export default async function LangLayout({
       <body>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {children}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: "4c8941f32bb84cecb89005306d421fdd" })}
+        />
       </body>
     </html>
   );
