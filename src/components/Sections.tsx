@@ -339,9 +339,11 @@ export function About({ t }: { t: Dictionary }) {
   const a = t.about;
   return (
     <section id="about" className="section" aria-labelledby="about-title">
-      <Head id="about-title" kicker={a.kicker} title={a.title} />
       <div className="about">
-        <ScrollText paragraphs={a.paragraphs} />
+        <div className="about__main">
+          <Head id="about-title" kicker={a.kicker} title={a.title} />
+          <ScrollText paragraphs={a.paragraphs} />
+        </div>
         <Photo src={asset("/img/matt.jpg")} alt={a.photoAlt} />
       </div>
       <dl className="facts">
